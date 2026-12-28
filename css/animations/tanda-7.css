@@ -1,0 +1,36 @@
+.t7-box{position:relative;overflow:hidden;width:300px;height:200px;border-radius:14px;background:#111114;color:#fff;display:grid;place-items:center;user-select:none}
+.t7-ph{width:8px;height:8px;margin:0 56px 56px 0;box-shadow:8px 0px #f43f5e,16px 0px #f43f5e,32px 0px #f43f5e,40px 0px #f43f5e,0px 8px #f43f5e,8px 8px #f43f5e,16px 8px #f43f5e,24px 8px #f43f5e,32px 8px #f43f5e,40px 8px #f43f5e,48px 8px #f43f5e,0px 16px #f43f5e,8px 16px #f43f5e,16px 16px #f43f5e,24px 16px #f43f5e,32px 16px #f43f5e,40px 16px #f43f5e,48px 16px #f43f5e,8px 24px #f43f5e,16px 24px #f43f5e,24px 24px #f43f5e,32px 24px #f43f5e,40px 24px #f43f5e,16px 32px #f43f5e,24px 32px #f43f5e,32px 32px #f43f5e,24px 40px #f43f5e}.t7-heart i{animation:t7-beat .8s steps(2) infinite}@keyframes t7-beat{50%{scale:1.25}}
+.t7-pg{width:8px;height:8px;margin:0 56px 56px 0;box-shadow:16px 0px #c4b5fd,24px 0px #c4b5fd,32px 0px #c4b5fd,8px 8px #c4b5fd,16px 8px #c4b5fd,24px 8px #c4b5fd,32px 8px #c4b5fd,40px 8px #c4b5fd,0px 16px #c4b5fd,8px 16px #111,16px 16px #c4b5fd,24px 16px #c4b5fd,32px 16px #111,40px 16px #c4b5fd,48px 16px #c4b5fd,0px 24px #c4b5fd,8px 24px #c4b5fd,16px 24px #c4b5fd,24px 24px #c4b5fd,32px 24px #c4b5fd,40px 24px #c4b5fd,48px 24px #c4b5fd,0px 32px #c4b5fd,8px 32px #c4b5fd,16px 32px #c4b5fd,24px 32px #c4b5fd,32px 32px #c4b5fd,40px 32px #c4b5fd,48px 32px #c4b5fd,0px 40px #c4b5fd,16px 40px #c4b5fd,32px 40px #c4b5fd,48px 40px #c4b5fd}.t7-ghost i{animation:t7-float 1.4s steps(6) infinite alternate}@keyframes t7-float{to{translate:0 -30px}}
+.t7-pc{width:8px;height:8px;margin:0 56px 56px 0;box-shadow:16px 0px #facc15,24px 0px #facc15,32px 0px #facc15,8px 8px #facc15,16px 8px #a16207,24px 8px #a16207,32px 8px #facc15,40px 8px #facc15,0px 16px #facc15,8px 16px #facc15,16px 16px #a16207,24px 16px #facc15,32px 16px #facc15,40px 16px #facc15,48px 16px #facc15,0px 24px #facc15,8px 24px #facc15,16px 24px #a16207,24px 24px #facc15,32px 24px #facc15,40px 24px #facc15,48px 24px #facc15,8px 32px #facc15,16px 32px #a16207,24px 32px #a16207,32px 32px #facc15,40px 32px #facc15,16px 40px #facc15,24px 40px #facc15,32px 40px #facc15}.t7-coin i{animation:t7-coin 1s steps(8) infinite}@keyframes t7-coin{to{transform:rotateY(360deg)}}
+.t7-synth{background:linear-gradient(#1e1b4b 60%,#0f0720 0)}.t7-synth::before{content:'';width:100px;height:100px;border-radius:50%;background:linear-gradient(#fde047,#ec4899);mask:repeating-linear-gradient(#000 0 9px,transparent 9px 12px);animation:t7-sun 4s ease-in-out infinite alternate}@keyframes t7-sun{to{translate:0 30px}}
+.t7-waves i{position:absolute;left:-100px;top:110px;width:500px;height:500px;border-radius:43%;background:#0ea5e966;animation:t7-turn 7s linear infinite}.t7-waves i+i{animation-duration:11s;background:#6366f166}@keyframes t7-turn{to{rotate:360deg}}
+
+.t7-runaway button{padding:10px 18px;transition:translate .2s}
+.t7-eyes div{display:flex;gap:16px}.t7-eyes b{width:70px;height:70px;border-radius:50%;background:#fff;display:grid;place-items:center}.t7-eyes i{width:28px;height:28px;border-radius:50%;background:#111}
+.t7-dizzy button{font-size:80px;background:none;border:0;cursor:pointer}
+.t7-sleepy span{font-size:80px}.t7-sleepy span::after{content:'😴'}.t7-sleepy:hover span::after{content:'🙀'}.t7-sleepy:hover span{display:inline-block;animation:t7-jump .4s}@keyframes t7-jump{50%{translate:0 -40px}}
+.t7-seven span{font-size:70px;cursor:pointer}
+.t7-word input{padding:10px;width:220px}.t7-word.on{animation:t7-party 1s linear infinite}@keyframes t7-party{to{filter:hue-rotate(360deg)}}.t7-word.on{background:#7c3aed}
+.t7-konami button{padding:14px}
+.t7-sparkle em{position:absolute;pointer-events:none;font-style:normal;color:#fde047}
+.t7-hearts em{position:absolute;pointer-events:none;font-style:normal;color:#fde047}
+.t7-pixeltrail em{position:absolute;pointer-events:none;font-style:normal;color:#fde047}
+.t7-firework em{position:absolute;pointer-events:none;font-style:normal;color:#fde047}
+.t7-comet i{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px;border-radius:50%;background:#22d3ee;pointer-events:none}
+.t7-sheet aside{position:absolute;inset:auto 0 0;height:120px;background:#3730a3;padding:20px;border-radius:18px 18px 0 0;translate:0 100%;transition:translate .5s cubic-bezier(.34,1.4,.64,1)}.t7-sheet aside.open{translate:0}
+.t7-swipe b{position:absolute;width:120px;height:150px;border-radius:14px;background:#4f46e5;border:2px solid #fff;display:grid;place-items:center;font-size:40px;touch-action:none;cursor:grab}
+
+.t7-runaway button,.t7-konami button,.t7-sheet button{
+  color:#f8fafc;background:#27272a;border:1px solid #71717a;border-radius:8px;font-weight:600;
+}
+.t7-runaway button:hover,.t7-konami button:hover,.t7-sheet button:hover{background:#3f3f46;border-color:#a1a1aa}
+.t7-word input{
+  color:#f8fafc;background:#18181c;border:1px solid #71717a;border-radius:8px;
+}
+.t7-word input::placeholder{color:#cbd5e1;opacity:1}
+.t7-word.on input{background:#1e1b4b;border-color:#c4b5fd}
+.t7-word.on input::placeholder{color:#e9d5ff}
+.t7-sheet aside{color:#f8fafc}
+.t7-runaway button:focus-visible,.t7-konami button:focus-visible,.t7-sheet button:focus-visible,.t7-word input:focus-visible{
+  outline:2px solid #facc15;outline-offset:3px;
+}
