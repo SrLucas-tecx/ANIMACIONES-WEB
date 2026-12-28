@@ -1,0 +1,180 @@
+/* Renderizado del catálogo, el escenario y las vistas. */
+
+/* Poblar categorías dinámicamente */
+function populateCategories() {
+  const cats = Array.from(new Set(getAllAnimations().map((a) => a.category))).sort();
+  const current = state.category;
+  els.categorySelect.innerHTML = '<option value="all">Todas las categorías</option>' +
+    cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+  els.categorySelect.value = cats.includes(current) ? current : "all";
+}
+
+/* Renderizar lista lateral */
+function renderSidebar() {
+  const all = getAllAnimations();
+  els.totalBadge.textContent = all.length;
+
+  const filtered = getFilteredAnimations();
+  if (!filtered.length) {
+    els.list.innerHTML = '<div class="empty-list">Sin resultados. Prueba otro filtro o crea una nueva animación.</div>';
+    return;
+  }
+
+  const grouped = new Map();
+  filtered.forEach((anim) => {
+    const category = anim.category || "Sin categoría";
+    if (!grouped.has(category)) grouped.set(category, []);
+    grouped.get(category).push(anim);
+  });
+
+  els.list.innerHTML = Array.from(grouped.entries())
+    .sort(([a], [b]) => a.localeCompare(b, "es"))
+    .map(([category, animations]) => `
+      <section class="animation-group">
+        <h2 class="animation-group-title">
+          <span>${escapeHtml(category)}</span>
+          <span class="animation-group-count">${animations.length}</span>
+        </h2>
+        ${animations.map((a) => {
+          const active = a.id === state.activeId ? " active" : "";
+          const star = state.favs.has(a.id) ? '<span class="star-mini" title="Favorita">★</span>' : "";
+          const pro = a.pro ? '<span class="badge-pro">Pro</span>' : "";
+          const customDot = a.isCustom ? '<span class="custom-dot" title="Guardada"></span>' : "";
+          return `
+            <button class="anim-item${active}" data-id="${escapeHtml(a.id)}">
+              <span class="anim-item-label">${customDot}<span>${escapeHtml(a.title)}</span></span>
+              <span class="anim-item-right">${star}${pro}</span>
+            </button>`;
+        }).join("")}
+      </section>
+    `).join("");
+
+  els.list.querySelectorAll(".anim-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.activeId = btn.dataset.id;
+      setView("studio");
+      renderAll();
+      closeMobileSidebar();
+    });
+  });
+}
+
+/* Renderizar galería */
+function renderGallery() {
+  const filtered = getFilteredAnimations();
+  if (!filtered.length) {
+    els.galleryGrid.innerHTML = '<div class="empty-list">No hay animaciones que coincidan con tu filtro.</div>';
+    return;
+  }
+  els.galleryGrid.innerHTML = filtered.map((a) => `
+    <article class="gallery-card" data-id="${escapeHtml(a.id)}">
+      <div class="gallery-card-head">
+        <h3 class="gallery-card-title">${escapeHtml(a.title)}</h3>
+        ${a.pro ? '<span class="badge-pro">Pro</span>' : ""}
+      </div>
+      <p class="gallery-card-desc">${escapeHtml(a.description || "Animación interactiva lista para copiar.")}</p>
+      <div class="gallery-card-foot">
+        <span>${escapeHtml(a.category)}</span>
+        <span>${a.isCustom ? "Guardada · " : ""}${escapeHtml(a.tech)}</span>
+      </div>
+    </article>
+  `).join("");
+
+  els.galleryGrid.querySelectorAll(".gallery-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      state.activeId = card.dataset.id;
+      setView("studio");
+      renderAll();
+    });
+  });
+}
+
+function buildSandboxDoc(htmlCode, cssCode) {
+  return `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0b0b0d;
+    color: #f4f4f5;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 18px;
+  }
+  ${cssCode || ""}
+</style>
+</head>
+<body>${htmlCode || '<span style="color:#71717a;font-size:13px;">Añade código HTML y CSS para ver la vista previa</span>'}</body>
+</html>`;
+}
+
+
+
+function renderStage() {
+  const all = getAllAnimations();
+  let anim = all.find((a) => a.id === state.activeId);
+  if (!anim) {
+    anim = all[0];
+    state.activeId = anim.id;
+  }
+
+  els.stageTitle.textContent = anim.title;
+  els.stageProBadge.hidden = !anim.pro;
+  els.stageCategoryBadge.textContent = anim.category;
+  els.stageTechBadge.textContent = anim.tech;
+  els.stageCustomBadge.hidden = !anim.isCustom;
+  els.customActionsBar.hidden = !anim.isCustom;
+  els.stageDescription.textContent = anim.description || "Interactúa con el componente en el escenario.";
+  els.stageHowTo.textContent = anim.howTo || "Combina transiciones CSS GPU (transform/opacity) o Motion para React (motion/react) según la complejidad del gesto.";
+
+  const isFav = state.favs.has(anim.id);
+  els.favToggleBtn.classList.toggle("fav-active", isFav);
+  els.favIcon.setAttribute("fill", isFav ? "currentColor" : "none");
+
+  // Render preview
+  if (anim.isCustom) {
+    els.previewStage.innerHTML = "";
+    const frame = document.createElement("iframe");
+    frame.className = "custom-iframe-stage";
+    frame.setAttribute("sandbox", "allow-scripts");
+    frame.setAttribute("title", anim.title);
+    frame.srcdoc = buildSandboxDoc(anim.html, anim.css);
+    els.previewStage.appendChild(frame);
+  } else {
+    els.previewStage.innerHTML = anim.preview;
+    const hook = HOOKS[anim.hook] || HOOKS.none;
+    hook(els.previewStage);
+  }
+
+  renderCodePanel(anim);
+}
+
+function renderCodePanel(anim) {
+  const code = anim[state.codeLang] || "";
+  const lines = code ? code.split("\n").length : 0;
+  els.codeLineCount.textContent = `${lines} línea${lines === 1 ? "" : "s"}`;
+  els.codeDisplay.innerHTML = highlightCode(code, state.codeLang);
+}
+
+function setView(view) {
+  state.view = view;
+  const isStudio = view === "studio";
+  els.studioView.hidden = !isStudio;
+  els.galleryView.hidden = isStudio;
+  els.viewStudioBtn.classList.toggle("active", isStudio);
+  els.viewGalleryBtn.classList.toggle("active", !isStudio);
+  if (!isStudio) renderGallery();
+}
+
+function renderAll() {
+  populateCategories();
+  renderSidebar();
+  renderStage();
+  if (state.view === "gallery") renderGallery();
+}

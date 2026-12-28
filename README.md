@@ -5,10 +5,17 @@ MotionVault es una aplicación estática: abre `index.html` en el navegador. No 
 ## Estructura
 
 - `index.html`: estructura de la interfaz y carga de recursos.
-- `css/styles.css`: estilos de la aplicación.
+- `css/styles.css`: variables, reset y estilos base.
+- `css/sidebar.css`: estructura de la barra lateral y catálogo.
+- `css/controls.css`: botones y controles comunes.
+- `css/workspace.css`: escenario, código y galería.
+- `css/modal.css`: modal y reglas responsivas.
 - `css/animation-styles.css`: estilos de las animaciones de demostración.
 - `js/animation-data.js`: catálogo de animaciones.
 - `js/animation-hooks.js`: interacciones de las demostraciones.
-- `js/app.js`: estado, renderizado y eventos de la aplicación.
+- `js/app/state.js`: estado, persistencia, filtros y referencias DOM.
+- `js/app/render.js`: renderizado de listas, galería y escenario.
+- `js/app/modal.js`: creación y edición de animaciones propias.
+- `js/app.js`: eventos de la interfaz y arranque.
 
 Los scripts se cargan en orden desde `index.html`; conserva ese orden al agregar archivos.
