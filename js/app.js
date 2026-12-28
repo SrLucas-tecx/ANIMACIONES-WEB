@@ -206,17 +206,34 @@ function renderSidebar() {
     return;
   }
 
-  els.list.innerHTML = filtered.map((a) => {
-    const active = a.id === state.activeId ? " active" : "";
-    const star = state.favs.has(a.id) ? '<span class="star-mini" title="Favorita">★</span>' : "";
-    const pro = a.pro ? '<span class="badge-pro">Pro</span>' : "";
-    const customDot = a.isCustom ? '<span style="width:6px;height:6px;border-radius:50%;background:#4ade80;flex-shrink:0;" title="Guardada"></span>' : "";
-    return `
-      <button class="anim-item${active}" data-id="${escapeHtml(a.id)}">
-        <span class="anim-item-label">${customDot}<span>${escapeHtml(a.title)}</span></span>
-        <span class="anim-item-right">${star}${pro}</span>
-      </button>`;
-  }).join("");
+  const grouped = new Map();
+  filtered.forEach((anim) => {
+    const category = anim.category || "Sin categoría";
+    if (!grouped.has(category)) grouped.set(category, []);
+    grouped.get(category).push(anim);
+  });
+
+  els.list.innerHTML = Array.from(grouped.entries())
+    .sort(([a], [b]) => a.localeCompare(b, "es"))
+    .map(([category, animations]) => `
+      <section class="animation-group">
+        <h2 class="animation-group-title">
+          <span>${escapeHtml(category)}</span>
+          <span class="animation-group-count">${animations.length}</span>
+        </h2>
+        ${animations.map((a) => {
+          const active = a.id === state.activeId ? " active" : "";
+          const star = state.favs.has(a.id) ? '<span class="star-mini" title="Favorita">★</span>' : "";
+          const pro = a.pro ? '<span class="badge-pro">Pro</span>' : "";
+          const customDot = a.isCustom ? '<span class="custom-dot" title="Guardada"></span>' : "";
+          return `
+            <button class="anim-item${active}" data-id="${escapeHtml(a.id)}">
+              <span class="anim-item-label">${customDot}<span>${escapeHtml(a.title)}</span></span>
+              <span class="anim-item-right">${star}${pro}</span>
+            </button>`;
+        }).join("")}
+      </section>
+    `).join("");
 
   els.list.querySelectorAll(".anim-item").forEach((btn) => {
     btn.addEventListener("click", () => {

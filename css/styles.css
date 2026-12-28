@@ -47,6 +47,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html,
 body {
   margin: 0;
@@ -242,6 +246,33 @@ textarea {
   gap: 2px;
 }
 
+.animation-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.animation-group-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 8px 10px 4px;
+  color: var(--text-dim);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.animation-group-count {
+  color: var(--text-dim);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
 .anim-item {
   width: 100%;
   background: transparent;
@@ -291,6 +322,14 @@ textarea {
 .star-mini {
   color: #facc15;
   font-size: 11px;
+}
+
+.custom-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #4ade80;
 }
 
 .badge-pro {
@@ -794,10 +833,6 @@ textarea {
   justify-content: center;
   padding: 18px;
   z-index: 100;
-}
-
-.modal-backdrop[hidden] {
-  display: none;
 }
 
 .modal-panel {
