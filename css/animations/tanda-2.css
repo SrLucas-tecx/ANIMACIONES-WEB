@@ -1,0 +1,24 @@
+/* Bases compartidas de la tanda 2 (los estilos propios de cada demo van aquí abajo) */
+.t2-scroll{width:280px;height:200px;overflow:auto;border:1px solid #444;border-radius:12px;text-align:center}
+.t2-area{width:300px;height:200px;display:grid;place-items:center;border:1px dashed #444;border-radius:12px}
+.t2-sq{display:block;width:50px;height:50px;border-radius:12px;background:#6366f1;cursor:grab;touch-action:none;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.t2-in{padding:10px;border-radius:8px;border:1px solid #555;background:#18181b;color:#fff}
+.t2-bg{display:block;font-size:40px;color:#818cf8}
+.t2-top{position:sticky;top:30px;float:right}
+.t2-gear{position:sticky;top:20px;float:right;font-size:60px}
+.t2-words{position:sticky;top:0}.t2-words span{opacity:.2;transition:opacity .3s}.t2-words span.on{opacity:1}
+.t2-head{position:sticky;top:0;padding:22px;background:#3730a3;color:#fff;transition:padding .3s}.t2-head.min{padding:6px}
+.t2-nav{position:sticky;top:0;padding:12px;background:#0f766e;color:#fff;transition:transform .3s}.t2-nav.off{transform:translateY(-110%)}
+.t2-snap{scroll-snap-type:y mandatory}.t2-snap div{height:200px;scroll-snap-align:start;display:grid;place-items:center;font-size:48px;border-bottom:1px solid #444}
+
+
+.t2-pend{font-size:60px;background:none;border:0;transform-origin:top;cursor:pointer}
+.t2-cur{position:relative}.t2-dot{position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px;border-radius:50%;background:#22d3ee88;pointer-events:none;transition:transform .08s,scale .2s}b:hover+.t2-dot{scale:3}
+.t2-torch{--x:50%;--y:50%;background:#27272a;font-size:24px;mask:radial-gradient(circle 60px at var(--x) var(--y),#000 60%,#0001)}
+.t2-cmp{position:relative;width:260px;height:150px}.t2-cmp div{position:absolute;inset:0;display:grid;place-items:center;background:#3f3f46;color:#fff}.t2-cmp .t2-after{background:#4f46e5;clip-path:inset(0 0 0 50%)}.t2-cmp input{position:absolute;bottom:8px;width:100%}
+.t2-hold{padding:14px 28px;border-radius:99px;border:1px solid #555;color:#fff;background:linear-gradient(#dc2626,#dc2626) no-repeat #18181b;background-size:0 100%;touch-action:none}
+.t2-meter{height:6px;width:0;margin-top:8px;border-radius:9px;transition:.3s}
+.t2-otp{display:flex;gap:8px}.t2-otp input{width:44px;text-align:center}
+.t2-rg{width:240px}.t2-rg input{width:100%}.t2-rg output{display:block;width:36px;margin-left:calc(50% - 18px);text-align:center;background:#6366f1;color:#fff;border-radius:8px}
+.t2-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;width:220px}.t2-chips button{border:0;border-radius:99px;padding:5px 12px;background:#4f46e5;color:#fff}
+.t2-scr{font-family:monospace;letter-spacing:3px}
