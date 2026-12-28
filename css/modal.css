@@ -89,10 +89,19 @@
   resize: vertical;
 }
 
+/* Inicio de colores del formulario */
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
   border-color: var(--accent);
+}
+
+/* Inicio del selector de fondo personalizado */
+.color-form-row .field input[type="color"] {
+  width: 100%;
+  height: 38px;
+  padding: 4px;
+  cursor: pointer;
 }
 
 .field .mono {

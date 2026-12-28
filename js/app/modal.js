@@ -2,7 +2,13 @@
 
 /* Modal CRUD */
 function updateSandboxPreview() {
-  els.sandboxFrame.srcdoc = buildSandboxDoc(els.formHtml.value, els.formCss.value);
+  els.sandboxFrame.srcdoc = buildSandboxDoc(
+    els.formHtml.value,
+    els.formCss.value,
+    {
+      background: els.formBackgroundColor.value,
+    }
+  );
 }
 
 function openModal(animToEdit = null) {
@@ -14,6 +20,7 @@ function openModal(animToEdit = null) {
   els.formPro.checked = Boolean(animToEdit?.pro);
   els.formDesc.value = animToEdit ? animToEdit.description || "" : "";
   els.formHowTo.value = animToEdit ? animToEdit.howTo || "" : "";
+  els.formBackgroundColor.value = animToEdit?.background || state.theme.background || DEFAULT_THEME.background;
   els.formHtml.value = animToEdit ? animToEdit.html || "" : '<button class="mi-btn">Pasa el cursor</button>';
   els.formCss.value = animToEdit ? animToEdit.css || "" : `.mi-btn {
   padding: 12px 26px;
@@ -40,3 +47,5 @@ function closeModal() {
   els.modal.hidden = true;
   state.editingId = null;
 }
+
+els.formBackgroundColor.addEventListener("input", updateSandboxPreview);

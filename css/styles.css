@@ -71,18 +71,24 @@ textarea {
   color: inherit;
 }
 
-/* Custom subtle scrollbars */
+/* Unified scrollbar styling across the application */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #101216;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: #3f4652;
+  border: 2px solid #101216;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: #626d7d;
+}
+
+* {
+  scrollbar-color: #3f4652 #101216;
+  scrollbar-width: thin;
 }

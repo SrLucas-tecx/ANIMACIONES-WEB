@@ -89,12 +89,16 @@ function renderGallery() {
   });
 }
 
-function buildSandboxDoc(htmlCode, cssCode) {
+function buildSandboxDoc(htmlCode, cssCode, themeOverride = null) {
+  const background = themeOverride?.background || state.theme.background;
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
 <style>
+  :root {
+    --mv-preview-bg: ${background};
+  }
   *, *::before, *::after { box-sizing: border-box; }
   body {
     margin: 0;
@@ -102,7 +106,7 @@ function buildSandboxDoc(htmlCode, cssCode) {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #0b0b0d;
+    background: var(--mv-preview-bg);
     color: #f4f4f5;
     font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
     padding: 18px;
@@ -153,13 +157,37 @@ function renderStage() {
   }
 
   renderCodePanel(anim);
+  if (typeof applyPreviewTheme === "function") applyPreviewTheme();
 }
 
 function renderCodePanel(anim) {
-  const code = anim[state.codeLang] || "";
+  const savedCode = state.codeEdits.get(anim.id)?.[state.codeLang];
+  const draftCode = state.codeDrafts.get(anim.id)?.[state.codeLang];
+  const sourceCode = draftCode ?? savedCode ?? anim[state.codeLang] ?? "";
+  const code = formatCode(sourceCode, state.codeLang);
   const lines = code ? code.split("\n").length : 0;
+  const isEditing = state.codeEditing;
   els.codeLineCount.textContent = `${lines} línea${lines === 1 ? "" : "s"}`;
-  els.codeDisplay.innerHTML = highlightCode(code, state.codeLang);
+  els.codeDisplay.hidden = isEditing;
+  els.codeEditorShell.hidden = !isEditing;
+  els.editCodeBtn.textContent = isEditing ? "Cancelar" : "Editar";
+  els.saveCodeBtn.hidden = !isEditing;
+  els.restoreCodeBtn.hidden = !isEditing;
+  els.runCodeBtn.hidden = state.codeLang !== "css";
+  els.codeEditorShell.dataset.language = state.codeLang;
+  els.codeEditor.dataset.language = state.codeLang;
+  els.codeEditorHighlight.dataset.language = state.codeLang;
+  els.codeDisplay.dataset.language = state.codeLang;
+  els.codeEditor.readOnly = !isEditing;
+  els.codeEditor.setAttribute("aria-label", `Editar código ${state.codeLang.toUpperCase()}`);
+  if (isEditing) {
+    els.codeEditor.value = code;
+    if (typeof resizeCodeEditor === "function") resizeCodeEditor(code, state.codeLang);
+    else els.codeEditorHighlight.innerHTML = highlightCode(code, state.codeLang);
+  } else {
+    els.codeDisplay.innerHTML = highlightCode(code, state.codeLang);
+    els.codeEditorHighlight.innerHTML = "";
+  }
 }
 
 function setView(view) {

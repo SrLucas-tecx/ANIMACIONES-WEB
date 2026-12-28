@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="css/animations/tanda-9.css" />
   <link rel="stylesheet" href="css/animations/tanda-10.css" />
   <link rel="stylesheet" href="css/animations/tanda-11.css" />
+  <link rel="stylesheet" href="css/animations/tanda-12.css" />
 </head>
 <body>
   <div class="app-shell">
@@ -101,6 +102,13 @@
         </div>
 
         <div class="topbar-right">
+          <div class="theme-controls" aria-label="Personalizar colores">
+            <label class="color-control" title="Color de fondo">
+              <span>Fondo</span>
+              <input id="previewBgInput" type="color" value="#0b0b0d" aria-label="Color de fondo" />
+            </label>
+            <button id="resetThemeBtn" class="btn-ghost-sm theme-reset" type="button" title="Restablecer fondo">Restablecer</button>
+          </div>
           <div class="view-switch" role="group" aria-label="Cambiar vista">
             <button id="viewStudioBtn" class="view-btn active" title="Vista Estudio">Estudio</button>
             <button id="viewGalleryBtn" class="view-btn" title="Vista Galería">Galería</button>
@@ -147,13 +155,22 @@
             </div>
             <div class="code-toolbar-right">
               <span id="codeLineCount" class="line-count">0 líneas</span>
+              <button id="editCodeBtn" class="btn-copy" type="button">Editar</button>
+              <button id="saveCodeBtn" class="btn-copy" type="button" hidden>Guardar</button>
+              <button id="restoreCodeBtn" class="btn-copy" type="button" hidden>Restaurar original</button>
+              <button id="runCodeBtn" class="btn-copy" type="button" hidden>
+                Ejecutar CSS
+              </button>
               <button id="copyCodeBtn" class="btn-copy">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span id="copyCodeLabel">Copiar código</span>
               </button>
             </div>
           </div>
-          <pre class="code-pre"><code id="codeDisplay" class="code-block"></code></pre>
+          <div class="code-pre">
+            <code id="codeDisplay" class="code-block"></code>
+            <div id="codeEditorShell" class="code-editor-shell" hidden><pre id="codeEditorHighlight" class="code-editor-highlight" aria-hidden="true"></pre><textarea id="codeEditor" class="code-editor" spellcheck="false" aria-label="Editar código" readonly></textarea></div>
+          </div>
         </section>
       </div>
 
@@ -215,6 +232,13 @@
           </label>
         </div>
 
+        <div class="form-row-2 color-form-row">
+          <label class="field">
+            <span>Color de fondo</span>
+            <input id="formBackgroundColor" type="color" value="#0b0b0d" />
+          </label>
+        </div>
+
         <label class="field">
           <span>Cómo se hace (notas técnicas)</span>
           <textarea id="formHowTo" rows="2" placeholder="Ej. Usa transform y cubic-bezier(0.22, 1, 0.36, 1) con un pseudo-elemento animado."></textarea>
@@ -267,6 +291,7 @@
   <script src="js/animations/tanda-9.js"></script>
   <script src="js/animations/tanda-10.js"></script>
   <script src="js/animations/tanda-11.js"></script>
+  <script src="js/animations/tanda-12.js"></script>
   <script src="js/app/state.js"></script>
   <script src="js/app/render.js"></script>
   <script src="js/app/modal.js"></script>

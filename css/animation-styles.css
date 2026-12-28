@@ -1013,7 +1013,7 @@
 .ax-typing{display:flex;gap:8px;padding:16px;border-radius:18px;background:#27272a;}.ax-typing i{width:10px;height:10px;border-radius:50%;background:#818cf8;animation:ax-typing .9s infinite}.ax-typing i:nth-child(2){animation-delay:.15s}.ax-typing i:nth-child(3){animation-delay:.3s}@keyframes ax-typing{40%{transform:translateY(-8px)}}
 .ax-dual{width:56px;height:56px;border-radius:50%;border:5px solid transparent;border-block-color:#6366f1;animation:ax-dual 1s linear infinite}@keyframes ax-dual{to{transform:rotate(360deg)}}
 .ax-breath{width:80px;height:80px;border-radius:50%;animation:ax-breath 3s ease-in-out infinite}@keyframes ax-breath{50%{transform:scale(1.25);opacity:.6}}
-.ax-kenburns{overflow:hidden;position:relative}.ax-kenburns::before{content:"⛰️";font-size:70px;animation:ax-kb 8s ease-in-out infinite alternate}@keyframes ax-kb{to{transform:scale(1.5) translate(12px,-6px)}}
+.ax-kenburns{overflow:hidden;position:relative}.ax-kenburns::before{content:"";width:74px;height:74px;border:3px solid var(--mv-accent,#3b82f6);border-radius:50%;background:linear-gradient(135deg,transparent 48%,var(--mv-accent,#3b82f6) 49% 58%,transparent 59%),linear-gradient(45deg,transparent 42%,rgba(168,85,247,.9) 43% 65%,transparent 66%);animation:ax-kb 8s ease-in-out infinite alternate}@keyframes ax-kb{to{transform:scale(1.5) translate(12px,-6px)}}
 .ax-lift{transition:.3s}.ax-lift:hover{transform:translateY(-10px);box-shadow:0 20px 30px #0008}
 .ax-imgzoom{overflow:hidden}.ax-imgzoom span{font-size:56px;transition:transform .5s}.ax-imgzoom:hover span{transform:scale(1.7)}
 .ax-bob{animation:ax-bob 3s ease-in-out infinite}@keyframes ax-bob{50%{transform:translateY(-16px)}}

@@ -1,0 +1,15 @@
+Título sugerido:
+feat: mejora el inspector de código y las animaciones
+
+Cambios:
+- Formatea y resalta CSS y HTML en el inspector, con edición explícita y opción para restaurar el código original.
+- Añade selectores de color RGB por literal CSS; conserva la transparencia RGBA y solo aplica los cambios al ejecutar el CSS.
+- Mantiene la ejecución de CSS validada y disponible desde la barra de herramientas de la pestaña CSS.
+- Ajusta la personalización de colores, el tamaño del editor y el desplazamiento del espacio de trabajo.
+- Sustituye iconos emoji genéricos por efectos CSS variados y añade animaciones distintas en la tanda 12.
+- Renombra la animación de pingüino a "Baldosa caminante".
+
+Validación:
+- node --check en los archivos JavaScript modificados.
+- git diff --check.
+- Pruebas en navegador del catálogo, el editor, los selectores de color y la ejecución de CSS.
