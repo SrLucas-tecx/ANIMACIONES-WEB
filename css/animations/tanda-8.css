@@ -1,0 +1,20 @@
+.t7-box{position:relative;overflow:hidden;width:300px;height:200px;border-radius:14px;background:#111114;color:#fff;display:grid;place-items:center;user-select:none}
+.t7-gooey div{filter:blur(8px) contrast(20);background:#000;width:200px;height:120px;position:relative}.t7-gooey i{position:absolute;left:75px;top:35px;width:50px;height:50px;border-radius:50%;background:#fff;transition:.6s}.t7-gooey:hover i:first-child{translate:-60px}.t7-gooey:hover i:last-child{translate:60px}
+.t7-wipe i{position:absolute;inset:0;background:#7c3aed;translate:-100% 0;pointer-events:none}.t7-wipe button{padding:12px 24px}
+.t7-reorder ul{list-style:none;padding:0;width:200px}.t7-reorder li{padding:10px;margin:6px;border-radius:8px;background:#3730a3;cursor:grab}
+.t7-gravity i{position:absolute;width:20px;height:20px;border-radius:50%;background:#f59e0b}
+.t7-flap div{display:flex;gap:4px}.t7-flap b{width:30px;height:44px;display:grid;place-items:center;background:linear-gradient(#27272a 49%,#000 50%,#27272a 51%);font:700 24px monospace}
+.t7-peel{background:#4f46e5}.t7-peel::after{content:'';position:absolute;top:0;right:0;width:0;height:0;background:linear-gradient(225deg,#111114 50%,#c7d2fe 50%);transition:.4s;border-radius:0 0 0 10px}.t7-peel:hover::after{width:80px;height:80px}
+.t7-varfont h2{font-size:64px;animation:t8-w 2s ease-in-out infinite alternate}@keyframes t8-w{from{font-weight:400}to{font-weight:700;letter-spacing:4px}}
+.t7-tunnel i{position:absolute;width:300px;height:300px;border:3px solid #22d3ee;border-radius:30px;animation:t8-z 2.5s linear infinite both}.t7-tunnel i:nth-child(2){animation-delay:.5s}.t7-tunnel i:nth-child(3){animation-delay:1s}.t7-tunnel i:nth-child(4){animation-delay:1.5s}.t7-tunnel i:nth-child(5){animation-delay:2s}@keyframes t8-z{from{scale:0;rotate:0deg}to{scale:1.4;rotate:45deg;opacity:0}}
+.t7-hue div{display:flex;position:absolute;inset:0}.t7-hue i{flex:1;background:#f43f5e;animation:t8-h 3s linear infinite}.t7-hue i:nth-child(odd){animation-delay:-.4s}.t7-hue i:nth-child(3n){animation-delay:-1.2s}@keyframes t8-h{to{filter:hue-rotate(360deg)}}
+.t7-dvd b{position:absolute;left:0;top:0;padding:6px 14px;font-size:22px;color:#111;background:#22d3ee;border-radius:8px;animation:t8-x 3.1s linear infinite alternate,t8-y 2.3s linear infinite alternate,t8-h 4s steps(6) infinite}@keyframes t8-x{to{left:240px}}@keyframes t8-y{to{top:160px}}@keyframes t8-h{to{filter:hue-rotate(360deg)}}
+.t7-pop div{display:grid;grid-template-columns:repeat(6,34px);gap:8px}.t7-pop button{height:34px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 35%,#fff,#64748b)}.t7-pop button.x{background:#334155;scale:.85}
+.t7-nope button{padding:14px 26px}
+.t7-gravflip{transition:rotate .8s}.t7-gravflip.on{rotate:180deg}
+.t7-longpress button{font-size:70px;background:none;border:0;touch-action:none}
+.t7-invader i{width:10px;height:10px;margin:0 60px 50px 0;box-shadow:20px 0 #4ade80,40px 0 #4ade80,10px 10px #4ade80,20px 10px #4ade80,30px 10px #4ade80,40px 10px #4ade80,50px 10px #4ade80,0 20px #4ade80,20px 20px #4ade80,30px 20px #4ade80,40px 20px #4ade80,60px 20px #4ade80,0 30px #4ade80,60px 30px #4ade80,10px 40px #4ade80,50px 40px #4ade80;animation:t8-m 1.6s steps(4) infinite alternate}@keyframes t8-m{from{translate:-70px}to{translate:70px}}
+.t7-pixload div{width:204px;height:28px;border:4px solid #fff;padding:2px}.t7-pixload div::before{content:'';display:block;height:100%;background:repeating-linear-gradient(90deg,#facc15 0 16px,transparent 16px 19px);animation:t8-l 2.5s steps(10) infinite}@keyframes t8-l{from{width:0}to{width:100%}}
+.t7-lens p{font-size:11px}.t7-lens b{position:absolute;left:0;top:0;width:90px;height:90px;margin:-45px;border-radius:50%;border:3px solid #fff;backdrop-filter:brightness(1.6);pointer-events:none;translate:-200px}.t7-lens p{transition:scale .2s}.t7-lens:hover p{scale:2}
+.t7-paint canvas{touch-action:none;cursor:crosshair}
+.t7-repel div{display:grid;grid-template-columns:repeat(8,10px);gap:20px}.t7-repel i{height:10px;border-radius:50%;background:#a78bfa;transition:translate .25s}
