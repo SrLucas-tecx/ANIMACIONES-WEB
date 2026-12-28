@@ -138,12 +138,61 @@ const HOOKS = {
       arrow: ['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
               '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>'],
     };
+    const labels = {
+      play: ["Reproducir", "Pausar"],
+      close: ["Cerrar", "Agregar"],
+      mute: ["Activar sonido", "Silenciar"],
+      arrow: ["Continuar", "Listo"],
+    };
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     root.querySelectorAll("[data-m]").forEach((btn) => {
       const key = btn.dataset.m;
-      btn.innerHTML = icons[key][0];
+      let isOn = false;
+
+      const renderIcon = (animate) => {
+        const previous = btn.querySelector(".mv-morph-icon:last-child");
+        btn.querySelectorAll(".mv-morph-icon:not(:last-child)").forEach((icon) => icon.remove());
+        previous?.getAnimations().forEach((animation) => animation.cancel());
+
+        const next = document.createElement("span");
+        next.className = "mv-morph-icon";
+        next.innerHTML = icons[key][Number(isOn)];
+
+        if (animate && previous && !reduceMotion) {
+          const exit = previous.animate(
+            [
+              { opacity: 1, transform: "scale(1) rotate(0deg)" },
+              { opacity: 0, transform: "scale(.55) rotate(-35deg)" },
+            ],
+            { duration: 150, easing: "ease-in", fill: "forwards" }
+          );
+          exit.onfinish = () => previous.remove();
+        } else {
+          previous?.remove();
+        }
+
+        btn.appendChild(next);
+        if (animate && !reduceMotion) {
+          next.animate(
+            [
+              { opacity: 0, transform: "scale(.45) rotate(25deg)" },
+              { opacity: 1, transform: "scale(1.14) rotate(-5deg)", offset: 0.72 },
+              { opacity: 1, transform: "scale(1) rotate(0deg)" },
+            ],
+            { duration: 360, easing: "cubic-bezier(.22, 1, .36, 1)" }
+          );
+        }
+
+        btn.setAttribute("aria-pressed", String(isOn));
+        btn.setAttribute("aria-label", labels[key][Number(isOn)]);
+      };
+
+      renderIcon(false);
       btn.addEventListener("click", () => {
-        const on = btn.classList.toggle("on");
-        btn.innerHTML = icons[key][on ? 1 : 0];
+        isOn = !isOn;
+        btn.classList.toggle("on", isOn);
+        renderIcon(true);
       });
     });
   },
