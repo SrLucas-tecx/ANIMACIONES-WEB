@@ -35,26 +35,32 @@ export function Demo() {
     "runaway",
     "Botón escurridizo",
     "Divertidas",
-    "El botón esquiva el cursor dentro de la tarjeta y vuelve al centro cuando lo atrapas.",
+    "El botón se mueve sin salir del escenario y vuelve al centro cuando lo atrapas.",
     "<button>Atrápame</button>",
-    "& button{padding:10px 18px;transition:translate .28s cubic-bezier(.22,1,.36,1),transform .18s ease}",
+    "& button{position:absolute;left:50%;top:50%;z-index:1;max-width:calc(100% - 32px);padding:10px 18px;transform:translate(-50%,-50%);transition:left .28s cubic-bezier(.22,1,.36,1),top .28s cubic-bezier(.22,1,.36,1);white-space:normal}",
     (r) => {
       const button = r.querySelector("button");
       let caught = false;
 
       button.addEventListener("pointerenter", () => {
         if (caught) return;
-        const maxX = Math.max(0, (r.clientWidth - button.offsetWidth) / 2 - 12);
-        const maxY = Math.max(0, (r.clientHeight - button.offsetHeight) / 2 - 12);
-        const x = (Math.random() * 2 - 1) * maxX;
-        const y = (Math.random() * 2 - 1) * maxY;
-        button.style.translate = `${x}px ${y}px`;
+        const bounds = r.getBoundingClientRect();
+        const padding = 16;
+        const halfWidth = button.offsetWidth / 2;
+        const halfHeight = button.offsetHeight / 2;
+        const minX = Math.min(padding + halfWidth, bounds.width / 2);
+        const maxX = Math.max(bounds.width - padding - halfWidth, bounds.width / 2);
+        const minY = Math.min(padding + halfHeight, bounds.height / 2);
+        const maxY = Math.max(bounds.height - padding - halfHeight, bounds.height / 2);
+        button.style.left = `${minX + Math.random() * (maxX - minX)}px`;
+        button.style.top = `${minY + Math.random() * (maxY - minY)}px`;
       });
 
       button.addEventListener("click", () => {
         caught = true;
-        button.style.translate = "0 0";
-        button.textContent = "¡Me atrapaste! 🎉";
+        button.style.left = "50%";
+        button.style.top = "50%";
+        button.textContent = "¡Atrapado!";
         button.animate(
           [
             { transform: "scale(.92)", opacity: 0.75 },
@@ -67,8 +73,9 @@ export function Demo() {
     }
   );
   add("eyes", "Ojos curiosos", "Divertidas", "Las pupilas siguen tu cursor.", "<div><b><i></i></b><b><i></i></b></div>", "& div{display:flex;gap:16px}& b{width:70px;height:70px;border-radius:50%;background:#fff;display:grid;place-items:center}& i{width:28px;height:28px;border-radius:50%;background:#111}", (r) => { const box = r.firstElementChild; box.addEventListener("pointermove", (e) => box.querySelectorAll("b").forEach((o) => { const a = o.getBoundingClientRect(), t = Math.atan2(e.clientY - a.top - 35, e.clientX - a.left - 35); o.firstChild.style.translate = `${Math.cos(t) * 18}px ${Math.sin(t) * 18}px`; })); });
-  add("dizzy", "Emoji mareado", "Divertidas", "Gíralo a clics y se marea.", "<button>🙂</button>", "& button{font-size:80px;background:none;border:0;cursor:pointer}", (r) => { const b = r.querySelector("button"); let n = 0; b.addEventListener("click", () => { b.textContent = ["🙂", "😯", "😵‍💫", "🤢"][++n % 4]; b.animate({ rotate: ["0deg", "720deg"] }, { duration: 700, easing: "ease-out" }); }); });
-  add("sleepy", "Gato dormilón", "Divertidas", "Duerme hasta que pasas el cursor.", "<span></span>", "& span{font-size:80px}& span::after{content:'😴'}&:hover span::after{content:'🙀'}&:hover span{display:inline-block;animation:t7-jump .4s}@keyframes t7-jump{50%{translate:0 -40px}}");
+  add("dizzy", "Giro mareado", "Divertidas", "Una figura cambia de expresión al girar con cada clic.", '<button aria-label="Cambiar expresión"><span class="t7-dizzy-face"><i></i><i></i><b></b></span></button>', "& button{padding:0;background:none;border:0;cursor:pointer}& .t7-dizzy-face{position:relative;display:block;width:76px;height:76px;border-radius:50%;background:linear-gradient(145deg,#fde68a,#fb923c);box-shadow:0 10px 28px #fb923c55;transition:filter .2s}& .t7-dizzy-face i{position:absolute;top:24px;width:9px;height:13px;border-radius:50%;background:#27272a}& .t7-dizzy-face i:first-child{left:22px}& .t7-dizzy-face i:nth-child(2){right:22px}& .t7-dizzy-face b{position:absolute;left:25px;bottom:18px;width:26px;height:12px;border-bottom:3px solid #27272a;border-radius:50%}& .t7-dizzy-face[data-expression='1'] i{height:5px;top:28px;border-radius:2px}& .t7-dizzy-face[data-expression='2'] b{left:30px;width:16px;height:16px;border:3px solid #27272a;border-radius:50%}& .t7-dizzy-face[data-expression='3']{filter:hue-rotate(70deg)}",
+    (r) => { const face = r.querySelector(".t7-dizzy-face"); let expression = 0; r.querySelector("button").addEventListener("click", () => { face.dataset.expression = String(++expression % 4); face.animate({ rotate: ["0deg", "720deg"] }, { duration: 700, easing: "ease-out" }); }); });
+  add("sleepy", "Luna creciente", "Divertidas", "Una luna se ilumina y da un salto al pasar el cursor.", "<span></span>", "& span{position:relative;display:block;width:72px;height:72px;border-radius:50%;background:#fde68a;box-shadow:0 0 26px #fde68a66;transition:transform .35s,box-shadow .35s}& span::before{content:'';position:absolute;inset:-5px 8px 7px -8px;border-radius:50%;background:#111114;transform:translate(20px,-2px);transition:opacity .25s}&:hover span{animation:t7-jump .45s ease-out;box-shadow:0 0 38px #fde68a}&:hover span::before{opacity:0}@keyframes t7-jump{50%{translate:0 -40px}}");
 
   /* Easter eggs */
   add("seven", "Siete clics secretos", "Easter Eggs", "Da siete clics a la caja.", "<span>🥚</span>", "& span{font-size:70px;cursor:pointer}", (r) => { const s = r.querySelector("span"); let n = 0; s.addEventListener("click", () => { s.animate({ rotate: ["-15deg", "15deg", "0deg"] }, 250); if (++n === 7) s.textContent = "🐣"; }); });

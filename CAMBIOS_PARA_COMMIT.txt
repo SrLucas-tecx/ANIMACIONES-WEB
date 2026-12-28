@@ -8,6 +8,7 @@ Cambios:
 - Ajusta la personalización de colores, el tamaño del editor y el desplazamiento del espacio de trabajo.
 - Sustituye iconos emoji genéricos por efectos CSS variados y añade animaciones distintas en la tanda 12.
 - Renombra la animación de pingüino a "Baldosa caminante".
+- Mantiene el botón escurridizo dentro de su tarjeta y reemplaza las demos de emoji por figuras CSS con nombres acordes.
 
 Validación:
 - node --check en los archivos JavaScript modificados.
