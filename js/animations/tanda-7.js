@@ -37,22 +37,36 @@ export function Demo() {
     "Divertidas",
     "El botón esquiva el cursor dentro de la tarjeta y vuelve al centro cuando lo atrapas.",
     "<button>Atrápame</button>",
-    "& button{padding:10px 18px;transition:translate .28s cubic-bezier(.22,1,.36,1),transform .18s ease}",
+    "& button{padding:10px 18px;transition:translate .14s cubic-bezier(.22,1,.36,1),transform .18s ease}",
     (r) => {
-      const button = r.querySelector("button");
+      const demo = r.querySelector(".t7-runaway");
+      const button = demo.querySelector("button");
       let caught = false;
+      let moving = false;
+      let moveTimer;
+      const finishMove = () => {
+        clearTimeout(moveTimer);
+        moving = false;
+      };
 
       button.addEventListener("pointerenter", () => {
-        if (caught) return;
-        const maxX = Math.max(0, (r.clientWidth - button.offsetWidth) / 2 - 12);
-        const maxY = Math.max(0, (r.clientHeight - button.offsetHeight) / 2 - 12);
+        if (caught || moving) return;
+        moving = true;
+        const maxX = Math.max(0, (demo.clientWidth - button.offsetWidth) / 2 - 12);
+        const maxY = Math.max(0, (demo.clientHeight - button.offsetHeight) / 2 - 12);
         const x = (Math.random() * 2 - 1) * maxX;
         const y = (Math.random() * 2 - 1) * maxY;
         button.style.translate = `${x}px ${y}px`;
+        moveTimer = setTimeout(finishMove, 180);
+      });
+
+      button.addEventListener("transitionend", (event) => {
+        if (event.propertyName === "translate") finishMove();
       });
 
       button.addEventListener("click", () => {
         caught = true;
+        finishMove();
         button.style.translate = "0 0";
         button.textContent = "¡Me atrapaste! ◉";
         button.animate(

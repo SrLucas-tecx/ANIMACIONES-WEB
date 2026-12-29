@@ -9,6 +9,12 @@
   justify-content: center;
   padding: 18px;
   z-index: 100;
+  animation: mvBackdropIn var(--dur-fast) ease-out both;
+}
+
+@keyframes mvBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .modal-panel {
@@ -20,7 +26,7 @@
   border: 1px solid var(--border-strong);
   border-radius: 18px;
   box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
-  animation: mvModalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: mvModalIn var(--dur-base) var(--ease-out-expo) both;
 }
 
 @keyframes mvModalIn {
@@ -164,7 +170,7 @@
   font-weight: 500;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
   z-index: 200;
-  animation: mvToastPop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: mvToastPop var(--dur-base) var(--ease-spring) both;
 }
 
 @keyframes mvToastPop {

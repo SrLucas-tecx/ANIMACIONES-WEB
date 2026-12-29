@@ -72,6 +72,40 @@
   border-bottom: 1px solid var(--border);
 }
 
+/* Switch principal: Animaciones vs UI/UX */
+.section-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+}
+
+.section-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out-expo),
+              color var(--dur-fast) ease;
+}
+
+.section-btn:hover {
+  color: var(--text);
+}
+
+.section-btn.active {
+  background: var(--bg-surface);
+  color: var(--text);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
 .search-box {
   position: relative;
   display: flex;
@@ -208,9 +242,10 @@
 }
 
 .anim-item.active {
-  background: #202024;
+  background: var(--bg-hover);
   color: #fff;
-  border-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-strong);
+  box-shadow: inset 2px 0 0 var(--accent);
 }
 
 .anim-item-label {

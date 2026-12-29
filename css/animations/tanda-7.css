@@ -5,7 +5,7 @@
 .t7-synth{background:linear-gradient(#1e1b4b 60%,#0f0720 0)}.t7-synth::before{content:'';width:100px;height:100px;border-radius:50%;background:linear-gradient(#fde047,#ec4899);mask:repeating-linear-gradient(#000 0 9px,transparent 9px 12px);animation:t7-sun 4s ease-in-out infinite alternate}@keyframes t7-sun{to{translate:0 30px}}
 .t7-waves i{position:absolute;left:-100px;top:110px;width:500px;height:500px;border-radius:43%;background:#0ea5e966;animation:t7-turn 7s linear infinite}.t7-waves i+i{animation-duration:11s;background:#6366f166}@keyframes t7-turn{to{rotate:360deg}}
 
-.t7-runaway button{padding:10px 18px;transition:translate .2s}
+.t7-runaway button{padding:10px 18px;transition:translate .14s cubic-bezier(.22,1,.36,1),transform .18s ease}
 .t7-eyes div{display:flex;gap:16px}.t7-eyes b{width:70px;height:70px;border-radius:50%;background:#fff;display:grid;place-items:center}.t7-eyes i{width:28px;height:28px;border-radius:50%;background:#111}
 .t7-dizzy button{font-size:80px;background:none;border:0;cursor:pointer}
 .t7-sleepy span{font-size:80px}.t7-sleepy span::after{content:"";display:inline-block;width:70px;height:70px;border-radius:50%;border:3px solid var(--mv-accent,#3b82f6);background:linear-gradient(135deg,transparent 48%,var(--mv-accent,#3b82f6) 49% 55%,transparent 56%),rgba(255,255,255,.08)}.t7-sleepy:hover span::after{background:linear-gradient(45deg,transparent 43%,#a855f7 44% 56%,transparent 57%),rgba(255,255,255,.12)}.t7-sleepy:hover span{display:inline-block;animation:t7-jump .4s}@keyframes t7-jump{50%{translate:0 -40px}}

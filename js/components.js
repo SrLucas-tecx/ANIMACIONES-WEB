@@ -1,6 +1,27 @@
 /* Componentes UI. Se suman al catálogo con categorías "UI · ..." */
 (() => {
-  const BASE = ".ui{width:100%;max-width:320px;margin:auto;font-size:13px;color:#f4f4f5;text-align:left}.ui *{box-sizing:border-box}.ui .box{background:#18181b;border:1px solid #ffffff1f;border-radius:14px;padding:16px}.ui small{color:#a1a1aa}.ui button{border:0;border-radius:8px;padding:8px 14px;background:#fff;color:#000;font-weight:600;cursor:pointer}.ui input{width:100%;padding:9px;margin:4px 0;border-radius:8px;border:1px solid #ffffff2b;background:#0f0f12;color:#fff}.ui table{width:100%;border-collapse:collapse}.ui th,.ui td{padding:8px;text-align:left;border-bottom:1px solid #ffffff14}.ui .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.ui .tag{padding:2px 8px;border-radius:99px;background:#22c55e26;color:#4ade80}";
+  const BASE = `
+    .ui{width:100%;max-width:320px;margin:auto;font-size:13px;color:#f4f4f5;text-align:left}
+    .ui *{box-sizing:border-box}
+    .ui .box{background:#18181b;border:1px solid #ffffff1f;border-radius:14px;padding:16px}
+    .ui small{color:#a1a1aa}
+    .ui button{border:0;border-radius:8px;padding:8px 14px;background:#fff;color:#000;font-weight:600;cursor:pointer;transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease,background-color .16s ease}
+    .ui button:hover{transform:translateY(-1px);box-shadow:0 8px 18px #0004}
+    .ui button:active{transform:scale(.98)}
+    .ui button:focus-visible,.ui a:focus-visible,.ui input:focus-visible,.ui textarea:focus-visible,.ui select:focus-visible,.ui summary:focus-visible{outline:2px solid #a5b4fc;outline-offset:3px}
+    .ui input{width:100%;padding:9px;margin:4px 0;border-radius:8px;border:1px solid #ffffff2b;background:#0f0f12;color:#fff;transition:border-color .16s ease,box-shadow .16s ease}
+    .ui input:focus-visible,.ui textarea:focus-visible,.ui select:focus-visible{border-color:#a5b4fc;box-shadow:0 0 0 3px #818cf833}
+    .ui input[type=checkbox]{appearance:none;display:grid;place-content:center;flex:0 0 auto;width:18px;height:18px;padding:0;margin:0;border:1px solid #71717a;border-radius:5px;background:#0f0f12;cursor:pointer;transition:background-color .16s ease,border-color .16s ease,transform .16s cubic-bezier(.34,1.56,.64,1),box-shadow .16s ease}
+    .ui input[type=checkbox]::before{content:"";width:8px;height:4px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) scale(0);transition:transform .14s ease}
+    .ui input[type=checkbox]:checked{background:#6366f1;border-color:#818cf8;box-shadow:0 0 0 3px #6366f133}
+    .ui input[type=checkbox]:checked::before{transform:rotate(-45deg) scale(1)}
+    .ui input[type=checkbox]:active{transform:scale(.9)}
+    .ui label.row{cursor:pointer}
+    .ui table{width:100%;border-collapse:collapse}
+    .ui th,.ui td{padding:8px;text-align:left;border-bottom:1px solid #ffffff14}
+    .ui .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .ui .tag{padding:2px 8px;border-radius:99px;background:#22c55e26;color:#4ade80}
+  `.trim();
   function add(key, title, group, markup, css = "") {
     const id = "ui-" + key, html = `<div class="ui ${id}">${markup}</div>`, full = BASE + "\n" + css.replaceAll("&", "." + id);
     const react = `export function Demo() {\n  return (<>\n    <style>{${JSON.stringify(full)}}</style>\n    <div dangerouslySetInnerHTML={{ __html: ${JSON.stringify(html)} }} />\n  </>);\n}`;
@@ -19,7 +40,7 @@
   add("vacio", "Estado vacío", "Recuadros", '<div class="box"><b>Aún no hay proyectos</b><p><small>Crea el primero para empezar.</small></p><button>Nuevo proyecto</button></div>', "& .box{text-align:center;border-style:dashed;padding:28px}");
   add("login", "Inicio de sesión", "Formularios", '<div class="box"><b>Entrar</b><input type="email" placeholder="Correo"><input type="password" placeholder="Contraseña"><button style="width:100%">Continuar</button></div>');
   add("contacto", "Formulario de contacto", "Formularios", '<div class="box"><input placeholder="Nombre"><input placeholder="Correo"><input placeholder="Mensaje"><button>Enviar</button></div>');
-  add("ajustes", "Lista de ajustes", "Formularios", '<div class="box">' + ["Notificaciones", "Modo oscuro", "Boletín"].map((t) => `<label class="row"><span>${t}</span><input type="checkbox" style="width:auto"></label>`).join("") + "</div>", "& label{padding:8px 0}");
+  add("ajustes", "Lista de ajustes", "Formularios", '<div class="box"><div class="settings-head"><b>Preferencias</b><small>Personaliza cómo funciona tu cuenta.</small></div>' + ["Notificaciones", "Modo oscuro", "Boletín"].map((t, i) => `<label class="row"><span>${t}</span><input type="checkbox"${i === 0 ? " checked" : ""}></label>`).join("") + "</div>", "& .settings-head{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}& .settings-head b{font-size:14px}& label{padding:8px 0}& label+label{border-top:1px solid #ffffff12}");
   add("navbar", "Barra de navegación", "Navegación", '<nav class="box row"><b>Marca</b><span>Inicio</span><span>Planes</span><button>Entrar</button></nav>');
   add("lateral", "Menú lateral", "Navegación", '<nav class="box"><a class="on">Resumen</a><a>Clientes</a><a>Reportes</a><a>Ajustes</a></nav>', "& a{display:block;padding:8px 10px;border-radius:8px}& a.on,& a:hover{background:#ffffff14}");
   add("migas", "Migas de pan", "Navegación", '<nav class="box">Inicio <small>/</small> Tienda <small>/</small> <b>Gorras</b></nav>');
@@ -71,7 +92,7 @@
     ["Ventanas", "Alerta de error", box('<b style="color:#ef4444">No se pudo guardar</b><p><small>Revisa tu conexión.</small></p>' + btns("Reintentar"))],
     ["Ventanas", "Invitar personas", box('<b>Invitar al equipo</b><input placeholder="correo@ejemplo.com">' + btns("Cancelar", "Enviar"))],
     ["Ventanas", "Bienvenida", box("<h2>Te damos la bienvenida</h2><p><small>Configura tu espacio en 3 pasos.</small></p>" + btns("Empezar"))],
-    ["Ventanas", "Panel de filtros", box('<b>Filtros</b><p><label><input type="checkbox" style="width:auto"> En oferta</label></p><input type="range">' + btns("Aplicar"))],
+    ["Ventanas", "Panel de filtros", box('<b>Filtros</b><p><label><input type="checkbox"> En oferta</label></p><input type="range">' + btns("Aplicar"))],
     ["Ventanas", "Actualización disponible", box('<div class="row"><span>Versión 2.0 disponible</span><button>Actualizar</button></div>')],
   ];
   const LIGHT = "& .box{background:#fff;color:#18181b;border-color:#e4e4e7}& small{color:#71717a}& button{background:#18181b;color:#fff}& input,& textarea{background:#f4f4f5;color:#18181b;border-color:#d4d4d8}& .tag{color:#15803d}";

@@ -27,7 +27,42 @@ export function Demo() {
   add("tunnel", "Depth Zoom Tunnel", "Fondos", "Anillos que se acercan sin fin.", "<i></i>".repeat(5), "& i{position:absolute;width:300px;height:300px;border:3px solid #22d3ee;border-radius:30px;animation:t8-z 2.5s linear infinite both}& i:nth-child(2){animation-delay:.5s}& i:nth-child(3){animation-delay:1s}& i:nth-child(4){animation-delay:1.5s}& i:nth-child(5){animation-delay:2s}@keyframes t8-z{from{scale:0;rotate:0deg}to{scale:1.4;rotate:45deg;opacity:0}}");
   add("hue", "Color Palette Wave", "Fondos", "Franjas que rotan de tono en cadena.", "<div>" + "<i></i>".repeat(10) + "</div>", "& div{display:flex;position:absolute;inset:0}& i{flex:1;background:#f43f5e;animation:t8-h 3s linear infinite}& i:nth-child(odd){animation-delay:-.4s}& i:nth-child(3n){animation-delay:-1.2s}@keyframes t8-h{to{filter:hue-rotate(360deg)}}");
   add("dvd", "Logo rebotón", "Divertidas", "¿Tocará la esquina? Cambia de color al rebotar.", "<b>MV</b>", "& b{position:absolute;left:0;top:0;padding:6px 14px;font-size:22px;color:#111;background:#22d3ee;border-radius:8px;animation:t8-x 3.1s linear infinite alternate,t8-y 2.3s linear infinite alternate,t8-h 4s steps(6) infinite}@keyframes t8-x{to{left:240px}}@keyframes t8-y{to{top:160px}}@keyframes t8-h{to{filter:hue-rotate(360deg)}}");
-  add("pop", "Plástico de burbujas", "Divertidas", "Revienta todas las burbujas.", "<div>" + "<button></button>".repeat(24) + "</div>", "& div{display:grid;grid-template-columns:repeat(6,34px);gap:8px}& button{height:34px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 35%,#fff,#64748b)}& button.x{background:#334155;scale:.85}", (r) => r.querySelectorAll("button").forEach((b) => (b.onclick = () => b.classList.add("x"))));
+  const popCount = 24;
+  const popButtons = Array.from({ length: popCount }, (_, i) =>
+    `<button type="button" aria-label="Burbuja ${i + 1}" aria-pressed="false"></button>`
+  ).join("");
+  add(
+    "pop",
+    "Plástico de burbujas",
+    "Divertidas",
+    "Revienta las 24 burbujas con el cursor o el teclado.",
+    `<div class="pop-grid">${popButtons}</div><output class="pop-status" aria-live="polite">0 / ${popCount} reventadas</output>`,
+    `
+      & .pop-grid{display:grid;grid-template-columns:repeat(6,34px);gap:8px}
+      & .pop-grid button{width:34px;height:34px;padding:0;border:1px solid #ffffff55;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#e2e8f0 18%,#94a3b8 68%,#64748b);box-shadow:inset 0 1px 4px #fff9,0 3px 8px #0006;cursor:pointer;transition:transform .16s cubic-bezier(.22,1,.36,1),filter .16s ease,box-shadow .16s ease}
+      & .pop-grid button:hover:not(.x){transform:translateY(-2px) scale(1.08);filter:brightness(1.12);box-shadow:inset 0 1px 4px #fff9,0 7px 14px #0008}
+      & .pop-grid button:active:not(.x){transform:scale(.88)}
+      & .pop-grid button:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
+      & .pop-grid button.x{pointer-events:none;animation:t8-bubble-pop .28s cubic-bezier(.22,1,.36,1) forwards}
+      & .pop-status{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);color:#a1a1aa;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+      @keyframes t8-bubble-pop{0%{transform:scale(1);opacity:1;filter:brightness(1)}35%{transform:scale(1.28);opacity:1;filter:brightness(1.35)}100%{transform:scale(.08);opacity:0;filter:brightness(1.5)}}
+    `,
+    (r) => {
+      const bubbles = Array.from(r.querySelectorAll(".pop-grid button"));
+      const status = r.querySelector(".pop-status");
+      bubbles.forEach((bubble) => {
+        bubble.addEventListener("click", () => {
+          bubble.disabled = true;
+          bubble.classList.add("x");
+          bubble.setAttribute("aria-pressed", "true");
+          const popped = bubbles.filter((item) => item.disabled).length;
+          status.textContent = popped === bubbles.length
+            ? "¡Todas reventadas! Pulsa Repetir."
+            : `${popped} / ${bubbles.length} reventadas`;
+        });
+      });
+    }
+  );
   add("nope", "Botón que dice no", "Divertidas", "Cambia de excusa en cada clic.", "<button>No me presiones</button>", "& button{padding:14px 26px}", (r) => { const b = r.querySelector("button"), t = ["¡Oye!", "En serio, no", "Ya basta ★", "Está bien, tú ganas ▲"]; let n = 0; b.onclick = () => { b.textContent = t[n++ % t.length]; b.animate({ translate: ["-12px", "12px", "-6px", "0"] }, 300); }; });
   add("gravflip", "Modo de cabeza", "Easter Eggs", "Doble clic para voltear el mundo.", "<span>◉ Doble clic</span>", "&{transition:rotate .8s}&.on{rotate:180deg}", (r) => { const a = r.firstElementChild; a.ondblclick = () => a.classList.toggle("on"); });
   add("longpress", "Secreto paciente", "Easter Eggs", "Mantén presionado dos segundos.", "<button>✦</button>", "& button{font-size:70px;background:none;border:0;touch-action:none}", (r) => { const b = r.querySelector("button"); let t; b.onpointerdown = () => (t = setTimeout(() => (b.textContent = "✚"), 2000)); b.onpointerup = b.onpointerleave = () => clearTimeout(t); });

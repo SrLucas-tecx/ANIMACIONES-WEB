@@ -47,6 +47,11 @@
       </div>
 
       <div class="sidebar-controls">
+        <div class="section-switch" role="tablist" aria-label="Sección principal">
+          <button class="section-btn active" data-section="all" role="tab" aria-selected="true" aria-controls="animationList" tabindex="0">Todo</button>
+          <button class="section-btn" data-section="anim" role="tab" aria-selected="false" aria-controls="animationList" tabindex="-1">Animaciones</button>
+          <button class="section-btn" data-section="ui" role="tab" aria-selected="false" aria-controls="animationList" tabindex="-1">UI / UX</button>
+        </div>
         <div class="search-box">
           <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input id="searchInput" type="search" placeholder="Buscar animación..." autocomplete="off" />

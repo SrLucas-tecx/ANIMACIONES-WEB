@@ -100,3 +100,32 @@
 .mobile-only {
   display: none;
 }
+
+/* Accesibilidad y foco visible consistente */
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.btn-ghost-sm:focus-visible,
+.icon-btn:focus-visible,
+.pill:focus-visible,
+.section-btn:focus-visible,
+.code-tab:focus-visible,
+.view-btn:focus-visible,
+.anim-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Micro-feedback más suave con variables globales */
+.btn-primary,
+.btn-secondary,
+.btn-ghost-sm,
+.icon-btn {
+  transition: transform var(--dur-fast) var(--ease-out-expo),
+              background var(--dur-fast) ease,
+              border-color var(--dur-fast) ease,
+              opacity var(--dur-fast) ease;
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+}

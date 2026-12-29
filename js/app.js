@@ -33,6 +33,41 @@ document.querySelectorAll(".pill").forEach((pill) => {
   });
 });
 
+const sectionTabs = Array.from(document.querySelectorAll(".section-btn"));
+sectionTabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => {
+    if (state.section !== tab.dataset.section) state.category = "all";
+    state.section = tab.dataset.section;
+
+    sectionTabs.forEach((sectionTab) => {
+      const isActive = sectionTab === tab;
+      sectionTab.classList.toggle("active", isActive);
+      sectionTab.setAttribute("aria-selected", String(isActive));
+      sectionTab.tabIndex = isActive ? 0 : -1;
+    });
+
+    const visibleItems = getFilteredAnimations();
+    if (visibleItems.length && !visibleItems.some((item) => item.id === state.activeId)) {
+      state.activeId = visibleItems[0].id;
+    }
+
+    renderAll();
+  });
+
+  tab.addEventListener("keydown", (event) => {
+    let nextIndex = index;
+    if (event.key === "ArrowRight") nextIndex = (index + 1) % sectionTabs.length;
+    else if (event.key === "ArrowLeft") nextIndex = (index - 1 + sectionTabs.length) % sectionTabs.length;
+    else if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = sectionTabs.length - 1;
+    else return;
+
+    event.preventDefault();
+    sectionTabs[nextIndex].focus();
+    sectionTabs[nextIndex].click();
+  });
+});
+
 document.querySelectorAll(".code-tab").forEach((tab) => {
   tab.addEventListener("click", () => {
     document.querySelectorAll(".code-tab").forEach((t) => t.classList.remove("active"));
@@ -336,7 +371,6 @@ function applyPreviewTheme() {
   els.previewBgInput.value = background;
   els.previewStage.style.setProperty("--mv-preview-bg", background);
   els.previewStage.style.setProperty("--mv-preview-text", text);
-  els.previewStage.style.background = `radial-gradient(circle at 50% 0%, rgba(255,255,255,.035), transparent 55%), ${background}`;
   els.previewStage.style.color = text;
 
   const customFrame = els.previewStage.querySelector(".custom-iframe-stage");

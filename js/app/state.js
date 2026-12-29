@@ -16,6 +16,7 @@ const state = {
   favs: new Set(loadJson(STORAGE_FAVS, ["organic-shimmer", "pro-gradient-text", "stepper-progress"])),
   activeId: "organic-shimmer",
   filter: "all",
+  section: "all",
   category: "all",
   search: "",
   codeLang: "css",
@@ -48,9 +49,17 @@ function getAllAnimations() {
   return [...state.custom.map((c) => ({ ...c, isCustom: true })), ...BUILTIN_ANIMATIONS];
 }
 
+function belongsToSection(anim, section = state.section) {
+  const isUiComponent = (anim.category || "").startsWith("UI ·");
+  if (section === "ui") return isUiComponent;
+  if (section === "anim") return !isUiComponent;
+  return true;
+}
+
 function getFilteredAnimations() {
   const q = state.search.trim().toLowerCase();
   return getAllAnimations().filter((a) => {
+    if (!belongsToSection(a)) return false;
     if (state.filter === "pro" && !a.pro) return false;
     if (state.filter === "css" && !a.tech.toLowerCase().includes("css")) return false;
     if (state.filter === "react" && !a.tech.toLowerCase().includes("react")) return false;

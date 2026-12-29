@@ -2,7 +2,9 @@
 
 /* Poblar categorías dinámicamente */
 function populateCategories() {
-  const cats = Array.from(new Set(getAllAnimations().map((a) => a.category))).sort();
+  const cats = Array.from(new Set(
+    getAllAnimations().filter((a) => belongsToSection(a)).map((a) => a.category)
+  )).sort();
   const current = state.category;
   els.categorySelect.innerHTML = '<option value="all">Todas las categorías</option>' +
     cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
@@ -13,6 +15,14 @@ function populateCategories() {
 function renderSidebar() {
   const all = getAllAnimations();
   els.totalBadge.textContent = all.length;
+  els.list.setAttribute(
+    "aria-label",
+    state.section === "ui"
+      ? "Catálogo de componentes UI/UX"
+      : state.section === "anim"
+        ? "Catálogo de animaciones"
+        : "Catálogo de animaciones y componentes UI/UX"
+  );
 
   const filtered = getFilteredAnimations();
   if (!filtered.length) {
@@ -63,7 +73,7 @@ function renderSidebar() {
 function renderGallery() {
   const filtered = getFilteredAnimations();
   if (!filtered.length) {
-    els.galleryGrid.innerHTML = '<div class="empty-list">No hay animaciones que coincidan con tu filtro.</div>';
+    els.galleryGrid.innerHTML = '<div class="empty-list">No hay elementos que coincidan con tu filtro.</div>';
     return;
   }
   els.galleryGrid.innerHTML = filtered.map((a) => `
