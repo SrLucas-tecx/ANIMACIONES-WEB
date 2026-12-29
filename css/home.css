@@ -2,7 +2,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif}
-.wrap{max-width:1060px;margin:auto;padding:0 24px}
+.wrap{max-width:1060px;margin:auto;padding-left:24px;padding-right:24px}
 a{color:inherit}
 nav{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}
 .logo{font-weight:700;text-decoration:none}
@@ -28,3 +28,9 @@ footer{padding-top:28px;padding-bottom:40px;color:var(--muted);font-size:14px;bo
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:32px}}
 @media(prefers-reduced-motion:reduce){.ball{animation:none}html{scroll-behavior:auto}}
+.grid{margin:24px 0 0}
+ol.grid{list-style:none;padding:0;counter-reset:paso}
+ol.grid li{counter-increment:paso;color:var(--muted)}
+ol.grid li::before{content:counter(paso);display:grid;place-items:center;width:32px;height:32px;margin-bottom:14px;border-radius:50%;background:#a78bfa26;color:var(--accent);font-weight:700}
+ol.grid h3{color:var(--text)}
+.card p{margin:0}
