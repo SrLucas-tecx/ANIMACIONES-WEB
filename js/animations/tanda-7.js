@@ -54,7 +54,7 @@ export function Demo() {
       button.addEventListener("click", () => {
         caught = true;
         button.style.translate = "0 0";
-        button.textContent = "¡Me atrapaste! 🎉";
+        button.textContent = "¡Me atrapaste! ◉";
         button.animate(
           [
             { transform: "scale(.92)", opacity: 0.75 },
@@ -67,18 +67,18 @@ export function Demo() {
     }
   );
   add("eyes", "Ojos curiosos", "Divertidas", "Las pupilas siguen tu cursor.", "<div><b><i></i></b><b><i></i></b></div>", "& div{display:flex;gap:16px}& b{width:70px;height:70px;border-radius:50%;background:#fff;display:grid;place-items:center}& i{width:28px;height:28px;border-radius:50%;background:#111}", (r) => { const box = r.firstElementChild; box.addEventListener("pointermove", (e) => box.querySelectorAll("b").forEach((o) => { const a = o.getBoundingClientRect(), t = Math.atan2(e.clientY - a.top - 35, e.clientX - a.left - 35); o.firstChild.style.translate = `${Math.cos(t) * 18}px ${Math.sin(t) * 18}px`; })); });
-  add("dizzy", "Emoji mareado", "Divertidas", "Gíralo a clics y se marea.", "<button>🙂</button>", "& button{font-size:80px;background:none;border:0;cursor:pointer}", (r) => { const b = r.querySelector("button"); let n = 0; b.addEventListener("click", () => { b.textContent = ["🙂", "😯", "😵‍💫", "🤢"][++n % 4]; b.animate({ rotate: ["0deg", "720deg"] }, { duration: 700, easing: "ease-out" }); }); });
-  add("sleepy", "Gato dormilón", "Divertidas", "Duerme hasta que pasas el cursor.", "<span></span>", "& span{font-size:80px}& span::after{content:'😴'}&:hover span::after{content:'🙀'}&:hover span{display:inline-block;animation:t7-jump .4s}@keyframes t7-jump{50%{translate:0 -40px}}");
+  add("dizzy", "Cara mareada", "Divertidas", "Gíralo a clics y se marea.", "<button>✦</button>", "& button{font-size:80px;background:none;border:0;cursor:pointer}", (r) => { const b = r.querySelector("button"); let n = 0; b.addEventListener("click", () => { b.textContent = ["✦", "✚", "◇", "●"][++n % 4]; b.animate({ rotate: ["0deg", "720deg"] }, { duration: 700, easing: "ease-out" }); }); });
+  add("sleepy", "Dormilón", "Divertidas", "Duerme hasta que pasas el cursor.", "<span></span>", "& span{font-size:80px}& span::after{content:'○'}&:hover span::after{content:'■'}&:hover span{display:inline-block;animation:t7-jump .4s}@keyframes t7-jump{50%{translate:0 -40px}}");
 
   /* Easter eggs */
-  add("seven", "Siete clics secretos", "Easter Eggs", "Da siete clics a la caja.", "<span>🥚</span>", "& span{font-size:70px;cursor:pointer}", (r) => { const s = r.querySelector("span"); let n = 0; s.addEventListener("click", () => { s.animate({ rotate: ["-15deg", "15deg", "0deg"] }, 250); if (++n === 7) s.textContent = "🐣"; }); });
+  add("seven", "Siete clics secretos", "Easter Eggs", "Da siete clics a la caja.", "<span>◆</span>", "& span{font-size:70px;cursor:pointer}", (r) => { const s = r.querySelector("span"); let n = 0; s.addEventListener("click", () => { s.animate({ rotate: ["-15deg", "15deg", "0deg"] }, 250); if (++n === 7) s.textContent = "★"; }); });
   add("word", "Palabra mágica", "Easter Eggs", "Escribe “magia” en el campo.", '<input placeholder="Escribe la palabra secreta">', "& input{padding:10px;width:220px}&.on{animation:t7-party 1s linear infinite}@keyframes t7-party{to{filter:hue-rotate(360deg)}}&.on{background:#7c3aed}", (r) => r.querySelector("input").addEventListener("input", (e) => r.firstElementChild.classList.toggle("on", e.target.value.toLowerCase().includes("magia"))));
-  add("konami", "Código Konami", "Easter Eggs", "Haz clic y teclea ↑↑↓↓←→←→BA.", '<button>Haz clic y teclea el código</button>', "& button{padding:14px}", (r) => { const b = r.querySelector("button"), k = "ArrowUp,ArrowUp,ArrowDown,ArrowDown,ArrowLeft,ArrowRight,ArrowLeft,ArrowRight,b,a".split(","); let n = 0; b.addEventListener("keydown", (e) => { e.preventDefault(); n = e.key === k[n] ? n + 1 : e.key === k[0] ? 1 : 0; if (n === k.length) b.textContent = "🚀 ¡30 vidas!"; }); });
+  add("konami", "Código Konami", "Easter Eggs", "Haz clic y teclea ↑↑↓↓←→←→BA.", '<button>Haz clic y teclea el código</button>', "& button{padding:14px}", (r) => { const b = r.querySelector("button"), k = "ArrowUp,ArrowUp,ArrowDown,ArrowDown,ArrowLeft,ArrowRight,ArrowLeft,ArrowRight,b,a".split(","); let n = 0; b.addEventListener("keydown", (e) => { e.preventDefault(); n = e.key === k[n] ? n + 1 : e.key === k[0] ? 1 : 0; if (n === k.length) b.textContent = "▲ ¡30 vidas!"; }); });
 
   /* Mouse */
   const spawn = (id, title, description, chars, type) => add(id, title, "Mouse", description, type === "click" ? "Haz clic" : "Mueve el cursor", "& em{position:absolute;pointer-events:none;font-style:normal;color:#fde047}", new Function("r", `const a = r.firstElementChild; a.addEventListener("${type}", (e) => { const b = a.getBoundingClientRect(), c = ${JSON.stringify(chars)}; for (let i = 0; i < ${type === "click" ? 14 : 1}; i++) { const p = document.createElement("em"); p.textContent = c[Math.floor(Math.random() * c.length)]; p.style.left = e.clientX - b.left + "px"; p.style.top = e.clientY - b.top + "px"; a.append(p); p.animate({ translate: [0, (Math.random() * 100 - 50) + "px " + (Math.random() * 100 - 50) + "px"], opacity: [1, 0] }, 800).onfinish = () => p.remove(); } });`));
   spawn("sparkle", "Sparkle Trail", "Deja un rastro de destellos.", ["✦", "✧", "⋆"], "pointermove");
-  spawn("hearts", "Heart Trail", "Deja corazones al moverte.", ["💜", "💖"], "pointermove");
+  spawn("hearts", "Heart Trail", "Deja corazones al moverte.", ["◉", "✦"], "pointermove");
   spawn("pixeltrail", "Pixel Trail", "Rastro de píxeles.", ["■", "▪"], "pointermove");
   spawn("firework", "Click Fireworks", "Fuegos artificiales donde haces clic.", ["✹", "✦", "•"], "click");
   add("comet", "Comet Cursor", "Mouse", "Una cadena de puntos persigue al cursor.", "<i></i>".repeat(10), "& i{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px;border-radius:50%;background:#22d3ee;pointer-events:none}", (r) => { const a = r.firstElementChild; a.querySelectorAll("i").forEach((d, i) => { d.style.opacity = 1 - i / 11; d.style.transition = `translate ${0.05 + i * 0.04}s`; }); a.addEventListener("pointermove", (e) => { const b = a.getBoundingClientRect(); a.querySelectorAll("i").forEach((d) => (d.style.translate = `${e.clientX - b.left}px ${e.clientY - b.top}px`)); }); });

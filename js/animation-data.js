@@ -556,7 +556,7 @@ const BUILTIN_ANIMATIONS = [
     "description": "Haz clic en la tarjeta para girarla 180° en el eje Y revelando el reverso.",
     "howTo": "El inner usa transform-style: preserve-3d y cada cara backface-visibility: hidden. La cara trasera parte pre-rotada con transform: rotateY(180deg).",
     "hook": "flipCard",
-    "preview": "<div class=\"mv-flip-scene\" data-flip>\n  <div class=\"mv-flip-inner\">\n    <div class=\"mv-flip-face mv-flip-front\">Frente · Clic para girar</div>\n    <div class=\"mv-flip-face mv-flip-back\">Reverso 3D ✨</div>\n  </div>\n</div>",
+    "preview": "<div class=\"mv-flip-scene\" data-flip>\n  <div class=\"mv-flip-inner\">\n    <div class=\"mv-flip-face mv-flip-front\">Frente · Clic para girar</div>\n    <div class=\"mv-flip-face mv-flip-back\">Reverso 3D ●</div>\n  </div>\n</div>",
     "css": ".flip-scene { perspective: 900px; }\n.flip-inner { transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.22,1,0.36,1); }\n.flip-scene.flipped .flip-inner { transform: rotateY(180deg); }\n.flip-face { backface-visibility: hidden; }\n.flip-back { transform: rotateY(180deg); }",
     "html": "<div class=\"flip-scene\" onclick=\"this.classList.toggle('flipped')\"><div class=\"flip-inner\">...</div></div>",
     "react": "import { useState } from \"react\";\nimport { motion } from \"motion/react\";\n\nexport function FlipCard() {\n  const [flip, setFlip] = useState(false);\n  return (\n    <div style={{ perspective: 900 }} onClick={() => setFlip(!flip)} className=\"w-56 h-36 cursor-pointer\">\n      <motion.div animate={{ rotateY: flip ? 180 : 0 }} transition={{ duration: 0.6 }}\n        style={{ transformStyle: \"preserve-3d\" }} className=\"w-full h-full relative\">\n        <div className=\"absolute inset-0 bg-zinc-900 rounded-xl grid place-items-center\" style={{ backfaceVisibility: \"hidden\" }}>Frente</div>\n        <div className=\"absolute inset-0 bg-indigo-600 rounded-xl grid place-items-center\" style={{ backfaceVisibility: \"hidden\", transform: \"rotateY(180deg)\" }}>Reverso</div>\n      </motion.div>\n    </div>\n  );\n}"
@@ -670,8 +670,8 @@ const BUILTIN_ANIMATIONS = [
     "hook": "bell",
     "preview": "<button class=\"mv-bell-btn\" data-bell aria-label=\"Notificaciones\">\n  <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/></svg>\n  <span class=\"mv-bell-dot\"></span>\n</button>",
     "css": ".bell-btn.ring svg { transform-origin: top center; animation: bellSwing 0.85s ease; }\n@keyframes bellSwing {\n  0%,100% { transform: rotate(0); }\n  20% { transform: rotate(18deg); }\n  40% { transform: rotate(-16deg); }\n  60% { transform: rotate(10deg); }\n  80% { transform: rotate(-6deg); }\n}",
-    "html": "<button class=\"bell-btn ring\">🔔</button>",
-    "react": "import { useState } from \"react\";\nimport { motion } from \"motion/react\";\n\nexport function BellRing() {\n  const [n, setN] = useState(0);\n  return (\n    <motion.button key={n} onClick={() => setN(n+1)} animate={{ rotate: [0, 18, -15, 10, -5, 0] }}\n      style={{ transformOrigin: \"top center\" }} className=\"w-12 h-12 rounded-xl bg-zinc-900\">🔔</motion.button>\n  );\n}"
+    "html": "<button class=\"bell-btn ring\">○</button>",
+    "react": "import { useState } from \"react\";\nimport { motion } from \"motion/react\";\n\nexport function BellRing() {\n  const [n, setN] = useState(0);\n  return (\n    <motion.button key={n} onClick={() => setN(n+1)} animate={{ rotate: [0, 18, -15, 10, -5, 0] }}\n      style={{ transformOrigin: \"top center\" }} className=\"w-12 h-12 rounded-xl bg-zinc-900\">○</motion.button>\n  );\n}"
   },
   {
     "id": "heart-like-burst",
@@ -1174,9 +1174,9 @@ const BUILTIN_ANIMATIONS = [
     "howTo": "Zoom y paneo lento del fondo.",
     "hook": "none",
     "preview": "<div class=\"ax-box ax-kenburns\"></div>",
-    "css": ".ax-box{width:140px;height:90px;border-radius:14px;background:linear-gradient(135deg,#6366f1,#22d3ee);color:#fff;display:grid;place-items:center;font-weight:600}\n.ax-kenburns{overflow:hidden;position:relative}.ax-kenburns::before{content:\"⛰️\";font-size:70px;animation:ax-kb 8s ease-in-out infinite alternate}@keyframes ax-kb{to{transform:scale(1.5) translate(12px,-6px)}}",
+    "css": ".ax-box{width:140px;height:90px;border-radius:14px;background:linear-gradient(135deg,#6366f1,#22d3ee);color:#fff;display:grid;place-items:center;font-weight:600}\n.ax-kenburns{overflow:hidden;position:relative}.ax-kenburns::before{content:\"■\";font-size:70px;animation:ax-kb 8s ease-in-out infinite alternate}@keyframes ax-kb{to{transform:scale(1.5) translate(12px,-6px)}}",
     "html": "<div class=\"ax-box ax-kenburns\"></div>",
-    "react": "export function Demo() {\n  return (\n    <>\n      <style>{\".ax-box{width:140px;height:90px;border-radius:14px;background:linear-gradient(135deg,#6366f1,#22d3ee);color:#fff;display:grid;place-items:center;font-weight:600}\\n.ax-kenburns{overflow:hidden;position:relative}.ax-kenburns::before{content:\\\"⛰️\\\";font-size:70px;animation:ax-kb 8s ease-in-out infinite alternate}@keyframes ax-kb{to{transform:scale(1.5) translate(12px,-6px)}}\"}</style>\n      <div dangerouslySetInnerHTML={{ __html: \"<div class=\\\"ax-box ax-kenburns\\\"></div>\" }} />\n    </>\n  );\n}"
+    "react": "export function Demo() {\n  return (\n    <>\n      <style>{\".ax-box{width:140px;height:90px;border-radius:14px;background:linear-gradient(135deg,#6366f1,#22d3ee);color:#fff;display:grid;place-items:center;font-weight:600}\\n.ax-kenburns{overflow:hidden;position:relative}.ax-kenburns::before{content:\\\"■\\\";font-size:70px;animation:ax-kb 8s ease-in-out infinite alternate}@keyframes ax-kb{to{transform:scale(1.5) translate(12px,-6px)}}\"}</style>\n      <div dangerouslySetInnerHTML={{ __html: \"<div class=\\\"ax-box ax-kenburns\\\"></div>\" }} />\n    </>\n  );\n}"
   },
   {
     "id": "ax-lift",
@@ -1201,10 +1201,10 @@ const BUILTIN_ANIMATIONS = [
     "description": "El interior escala dentro de overflow hidden.",
     "howTo": "El interior escala dentro de overflow hidden.",
     "hook": "none",
-    "preview": "<div class=\"ax-box ax-imgzoom\"><span>🏞️</span></div>",
+    "preview": "<div class=\"ax-box ax-imgzoom\"><span>◆</span></div>",
     "css": ".ax-box{width:140px;height:90px;border-radius:14px;background:linear-gradient(135deg,#6366f1,#22d3ee);color:#fff;display:grid;place-items:center;font-weight:600}\n.ax-imgzoom{overflow:hidden}.ax-imgzoom span{font-size:56px;transition:transform .5s}.ax-imgzoom:hover span{transform:scale(1.7)}",
-    "html": "<div class=\"ax-box ax-imgzoom\"><span>🏞️</span></div>",
-    "react": "export function Demo() {\n  return (\n    <>\n      <style>{\".ax-box{width:140px;height:90px;border-radius:14px;background:linear-gradient(135deg,#6366f1,#22d3ee);color:#fff;display:grid;place-items:center;font-weight:600}\\n.ax-imgzoom{overflow:hidden}.ax-imgzoom span{font-size:56px;transition:transform .5s}.ax-imgzoom:hover span{transform:scale(1.7)}\"}</style>\n      <div dangerouslySetInnerHTML={{ __html: \"<div class=\\\"ax-box ax-imgzoom\\\"><span>🏞️</span></div>\" }} />\n    </>\n  );\n}"
+    "html": "<div class=\"ax-box ax-imgzoom\"><span>◆</span></div>",
+    "react": "export function Demo() {\n  return (\n    <>\n      <style>{\".ax-box{width:140px;height:90px;border-radius:14px;background:linear-gradient(135deg,#6366f1,#22d3ee);color:#fff;display:grid;place-items:center;font-weight:600}\\n.ax-imgzoom{overflow:hidden}.ax-imgzoom span{font-size:56px;transition:transform .5s}.ax-imgzoom:hover span{transform:scale(1.7)}\"}</style>\n      <div dangerouslySetInnerHTML={{ __html: \"<div class=\\\"ax-box ax-imgzoom\\\"><span>◆</span></div>\" }} />\n    </>\n  );\n}"
   },
   {
     "id": "ax-bob",
