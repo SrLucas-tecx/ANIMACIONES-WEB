@@ -325,6 +325,9 @@ function setView(view) {
 }
 
 function renderAll() {
+  const allItems = getAllAnimations();
+  syncWebTypeSelect(allItems);
+  renderWebTypeBanner(state.webType, allItems, selectAnimation);
   populateCategories();
   renderSidebar();
   renderStage();

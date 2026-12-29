@@ -18,6 +18,7 @@ const state = {
   filter: "all",
   section: "all",
   category: "all",
+  webType: "all",
   search: "",
   codeLang: "css",
   view: "studio",
@@ -73,7 +74,8 @@ function belongsToSection(anim, section = state.section) {
 
 function getFilteredAnimations() {
   const q = state.search.trim().toLowerCase();
-  return getAllAnimations().filter((a) => {
+  const filtered = getAllAnimations().filter((a) => {
+    if (!itemMatchesWebType(a, state.webType)) return false;
     if (!belongsToSection(a)) return false;
     if (state.filter === "pro" && !a.pro) return false;
     if (state.filter === "css" && !a.tech.toLowerCase().includes("css")) return false;
@@ -87,6 +89,13 @@ function getFilteredAnimations() {
     }
     return true;
   });
+
+  if (state.webType === "all") return filtered;
+
+  const recommendedIds = new Set(getWebTypeById(state.webType)?.recommendedIds || []);
+  return filtered.sort(
+    (a, b) => Number(recommendedIds.has(b.id)) - Number(recommendedIds.has(a.id))
+  );
 }
 
 function escapeHtml(str) {

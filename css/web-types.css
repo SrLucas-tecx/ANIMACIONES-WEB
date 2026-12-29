@@ -1,0 +1,99 @@
+/* =========================================================
+   WEB TYPES — Selector + Tarjeta de ideas / recetas
+   ========================================================= */
+.webtype-wrap {
+  padding: 0 12px 8px;
+}
+.webtype-wrap .category-select {
+  width: 100%;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.webtype-banner {
+  --wt-color: #6366f1;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--wt-color) 16%, transparent), transparent 55%),
+    #12121a;
+  border: 1px solid color-mix(in srgb, var(--wt-color) 32%, rgba(255, 255, 255, 0.08));
+  display: grid;
+  gap: 10px;
+}
+.webtype-banner[hidden] { display: none; }
+
+.wt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.wt-title-wrap { display: flex; gap: 10px; align-items: flex-start; }
+.wt-emoji { font-size: 20px; line-height: 1.2; }
+.wt-head h4 { margin: 0; font-size: 14px; font-weight: 700; color: #fff; }
+.wt-head p { margin: 3px 0 0; font-size: 12px; color: #a1a1aa; line-height: 1.4; }
+
+.wt-meta { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.wt-meta span {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--wt-color);
+  background: color-mix(in srgb, var(--wt-color) 14%, transparent);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.wt-clear {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #d4d4d8;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.wt-clear:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+.wt-combo {
+  font-size: 11.5px;
+  color: #e4e4e7;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid var(--wt-color);
+}
+.wt-combo strong { color: #fff; }
+
+.wt-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.wt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #e4e4e7;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.wt-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--wt-color);
+  background: color-mix(in srgb, var(--wt-color) 16%, rgba(255, 255, 255, 0.05));
+}
+.wt-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--wt-color); }
+.wt-chip.is-ui .wt-dot { border-radius: 1.5px; } /* Cuadro = UI/UX, círculo = Animación */
+
+@media (max-width: 640px) {
+  .wt-head {
+    flex-direction: column;
+  }
+
+  .wt-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

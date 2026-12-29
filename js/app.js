@@ -10,7 +10,30 @@ function closeMobileSidebar() {
   els.sidebarBackdrop.hidden = true;
 }
 
+function selectAnimation(id) {
+  const animation = getAllAnimations().find((item) => item.id === id);
+  if (!animation) {
+    showToast("No se encontró la animación recomendada.");
+    return;
+  }
+
+  state.activeId = animation.id;
+  setView("studio");
+  renderAll();
+  closeMobileSidebar();
+}
+
 /* Eventos */
+const webTypeSelect = document.getElementById("webTypeSelect");
+webTypeSelect.addEventListener("change", () => {
+  state.webType = webTypeSelect.value;
+  const visibleItems = getFilteredAnimations();
+  if (visibleItems.length && !visibleItems.some((item) => item.id === state.activeId)) {
+    state.activeId = visibleItems[0].id;
+  }
+  renderAll();
+});
+
 els.searchInput.addEventListener("input", (e) => {
   state.search = e.target.value;
   renderSidebar();
