@@ -1,10 +1,11 @@
 # aniamciones-web
 
-MotionVault es una aplicación estática: abre `index.html` en el navegador. No requiere instalar dependencias ni compilar.
+MotionVault es una aplicación estática: abre `index.html` en el navegador (inicio); la bóveda está en `app.html`. No requiere instalar dependencias ni compilar.
 
 ## Estructura
 
-- `index.html`: estructura de la interfaz y carga de recursos.
+- `index.html`: página de inicio (`css/home.css`).
+- `app.html`: interfaz de la bóveda y carga de recursos.
 - `css/styles.css`: variables, reset y estilos base.
 - `css/sidebar.css`: estructura de la barra lateral y catálogo.
 - `css/controls.css`: botones y controles comunes.

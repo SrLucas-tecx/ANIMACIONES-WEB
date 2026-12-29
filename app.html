@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotionVault — Bóveda de Animaciones CSS & React</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/controls.css" />
+  <link rel="stylesheet" href="css/workspace.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+  <link rel="stylesheet" href="css/animation-styles.css" />
+  <link rel="stylesheet" href="css/animations/tanda-2.css" />
+  <link rel="stylesheet" href="css/animations/tanda-3.css" />
+  <link rel="stylesheet" href="css/animations/tanda-4.css" />
+  <link rel="stylesheet" href="css/animations/tanda-5.css" />
+  <link rel="stylesheet" href="css/animations/tanda-6.css" />
+  <link rel="stylesheet" href="css/animations/tanda-7.css" />
+  <link rel="stylesheet" href="css/animations/tanda-8.css" />
+  <link rel="stylesheet" href="css/animations/tanda-9.css" />
+  <link rel="stylesheet" href="css/animations/tanda-10.css" />
+  <link rel="stylesheet" href="css/animations/tanda-11.css" />
+  <link rel="stylesheet" href="css/animations/tanda-12.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Backdrop para móvil -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Sidebar izquierda -->
+    <aside id="sidebar" class="sidebar" aria-label="Lista de animaciones">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <a class="brand-name" href="index.html" style="color:inherit;text-decoration:none" title="Ir al inicio">MotionVault</a>
+          <span id="totalBadge" class="brand-count">54</span>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" title="Cerrar menú" aria-label="Cerrar menú">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-controls">
+        <div class="search-box">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" placeholder="Buscar animación..." autocomplete="off" />
+        </div>
+
+        <div class="filter-pills" role="tablist" aria-label="Filtros rápidos">
+          <button class="pill active" data-filter="all">Todas</button>
+          <button class="pill" data-filter="pro">Pro</button>
+          <button class="pill" data-filter="css">CSS</button>
+          <button class="pill" data-filter="react">React</button>
+          <button class="pill" data-filter="fav">★</button>
+          <button class="pill" data-filter="custom">Mías</button>
+        </div>
+
+        <select id="themeSelect" class="category-select" aria-label="Filtrar por tema">
+          <option value="all">Todos los temas</option>
+        </select>
+
+        <select id="categorySelect" class="category-select" aria-label="Filtrar por categoría">
+          <option value="all">Todas las categorías</option>
+        </select>
+      </div>
+
+      <nav id="animationList" class="animation-list" aria-label="Catálogo de animaciones"></nav>
+
+      <div class="sidebar-footer">
+        <button id="openNewModalBtn" class="btn-primary btn-full">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Nueva animación
+        </button>
+        <div class="footer-actions">
+          <button id="exportJsonBtn" class="btn-ghost-sm" title="Exportar mis animaciones en JSON">Exportar JSON</button>
+          <label class="btn-ghost-sm import-label" title="Importar animaciones desde JSON">
+            Importar JSON
+            <input id="importJsonInput" type="file" accept="application/json" hidden />
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" title="Abrir menú" aria-label="Abrir menú">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="active-meta">
+            <h1 id="stageTitle" class="stage-title">Organic shimmer</h1>
+            <div class="meta-badges">
+              <span id="stageProBadge" class="badge-pro" hidden>Pro</span>
+              <span id="stageCategoryBadge" class="badge-subtle">Pro FX</span>
+              <span id="stageTechBadge" class="badge-tech">CSS + React</span>
+              <span id="stageCustomBadge" class="badge-custom" hidden>Guardada</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="theme-controls" aria-label="Personalizar colores">
+            <label class="color-control" title="Color de fondo">
+              <span>Fondo</span>
+              <input id="previewBgInput" type="color" value="#0b0b0d" aria-label="Color de fondo" />
+            </label>
+            <button id="resetThemeBtn" class="btn-ghost-sm theme-reset" type="button" title="Restablecer fondo">Restablecer</button>
+          </div>
+          <div class="view-switch" role="group" aria-label="Cambiar vista">
+            <button id="viewStudioBtn" class="view-btn active" title="Vista Estudio">Estudio</button>
+            <button id="viewGalleryBtn" class="view-btn" title="Vista Galería">Galería</button>
+          </div>
+          <button id="favToggleBtn" class="icon-btn" title="Marcar favorita" aria-label="Marcar favorita">
+            <svg id="favIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
+          <button id="replayBtn" class="btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Repetir
+          </button>
+        </div>
+      </header>
+
+      <!-- Vista Estudio -->
+      <div id="studioView" class="studio-view">
+        <section class="preview-card" aria-label="Vista previa interactiva">
+          <div id="previewStage" class="preview-stage"></div>
+          <div class="preview-hint">
+            <span id="stageDescription">Haz clic o pasa el cursor para probar la animación.</span>
+            <div id="customActionsBar" class="custom-actions-bar" hidden>
+              <button id="editCustomBtn" class="btn-ghost-sm">Editar</button>
+              <button id="deleteCustomBtn" class="btn-ghost-sm danger">Eliminar</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cómo funciona -->
+        <section class="howto-card">
+          <div class="howto-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span>¿Cómo se hace?</span>
+          </div>
+          <p id="stageHowTo" class="howto-text"></p>
+        </section>
+
+        <!-- Inspector de código -->
+        <section class="code-card" aria-label="Código fuente">
+          <div class="code-toolbar">
+            <div class="code-tabs" role="tablist">
+              <button class="code-tab active" data-lang="css" role="tab">CSS</button>
+              <button class="code-tab" data-lang="html" role="tab">HTML</button>
+              <button class="code-tab" data-lang="react" role="tab">React (Motion)</button>
+            </div>
+            <div class="code-toolbar-right">
+              <span id="codeLineCount" class="line-count">0 líneas</span>
+              <button id="editCodeBtn" class="btn-copy" type="button">Editar</button>
+              <button id="saveCodeBtn" class="btn-copy" type="button" hidden>Guardar</button>
+              <button id="restoreCodeBtn" class="btn-copy" type="button" hidden>Restaurar original</button>
+              <button id="runCodeBtn" class="btn-copy" type="button" hidden>
+                Ejecutar CSS
+              </button>
+              <button id="copyCodeBtn" class="btn-copy">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span id="copyCodeLabel">Copiar código</span>
+              </button>
+            </div>
+          </div>
+          <div class="code-pre">
+            <code id="codeDisplay" class="code-block"></code>
+            <div id="codeEditorShell" class="code-editor-shell" hidden><pre id="codeEditorHighlight" class="code-editor-highlight" aria-hidden="true"></pre><textarea id="codeEditor" class="code-editor" spellcheck="false" aria-label="Editar código" readonly></textarea></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Vista Galería -->
+      <div id="galleryView" class="gallery-view" hidden>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Crear / Editar animación -->
+  <div id="animationModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modalHeading">Guardar nueva animación</h2>
+        <button id="closeModalBtn" class="icon-btn" aria-label="Cerrar modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="animationForm" class="modal-form">
+        <div class="form-row-2">
+          <label class="field">
+            <span>Nombre *</span>
+            <input id="formTitle" type="text" required placeholder="Ej. Neon pulse card" maxlength="60" />
+          </label>
+          <label class="field">
+            <span>Categoría</span>
+            <select id="formCategory">
+              <option value="Botones">Botones</option>
+              <option value="Feedback">Feedback</option>
+              <option value="Texto">Texto</option>
+              <option value="Navegación">Navegación</option>
+              <option value="Layout">Layout</option>
+              <option value="Inputs">Inputs</option>
+              <option value="Loaders">Loaders</option>
+              <option value="Iconos">Iconos</option>
+              <option value="Pro FX">Pro FX</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row-3">
+          <label class="field">
+            <span>Tecnología</span>
+            <select id="formTech">
+              <option value="CSS">CSS</option>
+              <option value="React">React</option>
+              <option value="CSS + React" selected>CSS + React</option>
+            </select>
+          </label>
+          <label class="field checkbox-field">
+            <input id="formPro" type="checkbox" />
+            <span>Marcar con badge <strong>Pro</strong></span>
+          </label>
+          <label class="field">
+            <span>Descripción breve</span>
+            <input id="formDesc" type="text" placeholder="Qué efecto hace" maxlength="140" />
+          </label>
+        </div>
+
+        <div class="form-row-2 color-form-row">
+          <label class="field">
+            <span>Color de fondo</span>
+            <input id="formBackgroundColor" type="color" value="#0b0b0d" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Cómo se hace (notas técnicas)</span>
+          <textarea id="formHowTo" rows="2" placeholder="Ej. Usa transform y cubic-bezier(0.22, 1, 0.36, 1) con un pseudo-elemento animado."></textarea>
+        </label>
+
+        <div class="modal-code-grid">
+          <label class="field">
+            <span>HTML (para vista previa y copia)</span>
+            <textarea id="formHtml" rows="6" class="mono" spellcheck="false" placeholder='<button class="mi-btn">Hover me</button>'></textarea>
+          </label>
+          <label class="field">
+            <span>CSS</span>
+            <textarea id="formCss" rows="6" class="mono" spellcheck="false" placeholder=".mi-btn { padding: 12px 24px; background: #fff; color: #000; border-radius: 999px; transition: transform .25s ease; }&#10;.mi-btn:hover { transform: scale(1.06); }"></textarea>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Código React (Motion / JSX)</span>
+          <textarea id="formReact" rows="5" class="mono" spellcheck="false" placeholder='import { motion } from "motion/react";'></textarea>
+        </label>
+
+        <div class="modal-preview-box">
+          <div class="modal-preview-head">
+            <span>Vista previa en vivo (sandbox)</span>
+            <button id="refreshSandboxBtn" type="button" class="btn-ghost-sm">Actualizar vista</button>
+          </div>
+          <iframe id="sandboxFrame" class="sandbox-frame" sandbox="allow-scripts" title="Vista previa personalizada"></iframe>
+        </div>
+
+        <div class="modal-footer">
+          <button id="cancelModalBtn" type="button" class="btn-secondary">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar en mi bóveda</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast global de feedback -->
+  <div id="globalToast" class="global-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/animation-data.js"></script>
+  <script src="js/animation-hooks.js"></script>
+  <script src="js/animations/tanda-2.js"></script>
+  <script src="js/animations/tanda-3.js"></script>
+  <script src="js/animations/tanda-4.js"></script>
+  <script src="js/animations/tanda-5.js"></script>
+  <script src="js/animations/tanda-6.js"></script>
+  <script src="js/animations/tanda-7.js"></script>
+  <script src="js/animations/tanda-8.js"></script>
+  <script src="js/animations/tanda-9.js"></script>
+  <script src="js/animations/tanda-10.js"></script>
+  <script src="js/animations/tanda-11.js"></script>
+  <script src="js/animations/tanda-12.js"></script>
+  <script src="js/app/state.js"></script>
+  <script src="js/app/render.js"></script>
+  <script src="js/app/modal.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/themes.js"></script>
+</body>
+</html>
