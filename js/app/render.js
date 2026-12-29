@@ -14,7 +14,7 @@ const GROUP_COLORS = {
   "Divertidas": "#f97316",
   "Easter Eggs": "#e879f9",
   "Mouse": "#10b981",
-  "Pixel Art": "#eab308",
+  "Pixel Art": "#fbbf24",
   "Tablas": "#06b6d4",
   "Recuadros": "#f97316",
   "Formularios": "#14b8a6",
@@ -25,7 +25,28 @@ const GROUP_COLORS = {
   "UI · Navegación": "#f59e0b",
   "UI · Ventanas": "#e879f9",
   "Cyberpunk": "#fcee0a",
+  "Ventanas UX": "#818cf8",
+  "Transiciones": "#22d3ee",
+  "Bloques UI": "#34d399",
 };
+
+const EXPANDED_KEY = "mv_expanded_groups";
+const storedExpandedGroups = loadJson(EXPANDED_KEY, null);
+const expandedGroups = new Set(
+  Array.isArray(storedExpandedGroups)
+    ? storedExpandedGroups.filter((groupName) => typeof groupName === "string")
+    : []
+);
+
+function toggleGroup(groupName, groupEl, headerBtn) {
+  const isCollapsed = groupEl.classList.toggle("is-collapsed");
+  headerBtn.setAttribute("aria-expanded", String(!isCollapsed));
+
+  if (isCollapsed) expandedGroups.delete(groupName);
+  else expandedGroups.add(groupName);
+
+  saveJson(EXPANDED_KEY, Array.from(expandedGroups));
+}
 
 /* Poblar categorías dinámicamente */
 function populateCategories() {
@@ -64,42 +85,102 @@ function renderSidebar() {
     grouped.get(category).push(anim);
   });
 
-  els.list.innerHTML = Array.from(grouped.entries())
+  const groupElements = Array.from(grouped.entries())
     .sort(([a], [b]) => a.localeCompare(b, "es"))
-    .map(([category, animations]) => {
-      const color = Object.hasOwn(GROUP_COLORS, category) ? GROUP_COLORS[category] : "#3b82f6";
-      return `
-      <section class="animation-group" data-group="${escapeHtml(category)}" style="--group-color:${color}">
-        <h2 class="animation-group-title">
-          <span class="group-title-left">
-            <span class="group-dot" aria-hidden="true"></span>
-            <span>${escapeHtml(category)}</span>
-          </span>
-          <span class="animation-group-count">${animations.length}</span>
-        </h2>
-        ${animations.map((a) => {
-          const active = a.id === state.activeId ? " active" : "";
-          const star = state.favs.has(a.id) ? '<span class="star-mini" title="Favorita">★</span>' : "";
-          const pro = a.pro ? '<span class="badge-pro">Pro</span>' : "";
-          const customDot = a.isCustom ? '<span class="custom-dot" title="Guardada"></span>' : "";
-          return `
-            <button class="anim-item${active}" data-id="${escapeHtml(a.id)}">
-              <span class="anim-item-label">${customDot}<span>${escapeHtml(a.title)}</span></span>
-              <span class="anim-item-right">${star}${pro}</span>
-            </button>`;
-        }).join("")}
-      </section>
-      `;
-    }).join("");
+    .map(([groupName, animations], index) => {
+      const color = Object.hasOwn(GROUP_COLORS, groupName) ? GROUP_COLORS[groupName] : "#3b82f6";
+      const isCollapsed = !expandedGroups.has(groupName) && !state.search.trim();
+      const groupEl = document.createElement("section");
+      groupEl.className = `animation-group${isCollapsed ? " is-collapsed" : ""}`;
+      groupEl.dataset.group = groupName;
+      groupEl.style.setProperty("--group-color", color);
 
-  els.list.querySelectorAll(".anim-item").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.activeId = btn.dataset.id;
-      setView("studio");
-      renderAll();
-      closeMobileSidebar();
+      const heading = document.createElement("h2");
+      heading.className = "animation-group-heading";
+
+      const headerBtn = document.createElement("button");
+      headerBtn.type = "button";
+      headerBtn.className = "animation-group-title";
+      headerBtn.setAttribute("aria-expanded", String(!isCollapsed));
+
+      const itemsWrap = document.createElement("div");
+      itemsWrap.className = "animation-group-items";
+      itemsWrap.id = `animation-group-items-${index}`;
+      headerBtn.setAttribute("aria-controls", itemsWrap.id);
+
+      const titleLeft = document.createElement("span");
+      titleLeft.className = "group-title-left";
+      const dot = document.createElement("span");
+      dot.className = "group-dot";
+      dot.setAttribute("aria-hidden", "true");
+      const title = document.createElement("span");
+      title.textContent = groupName;
+      titleLeft.append(dot, title);
+
+      const titleRight = document.createElement("span");
+      titleRight.className = "group-title-right";
+      const count = document.createElement("span");
+      count.className = "animation-group-count";
+      count.textContent = String(animations.length);
+      const chevron = document.createElement("span");
+      chevron.className = "group-chevron";
+      chevron.setAttribute("aria-hidden", "true");
+      chevron.textContent = "▾";
+      titleRight.append(count, chevron);
+
+      headerBtn.append(titleLeft, titleRight);
+      headerBtn.addEventListener("click", () => toggleGroup(groupName, groupEl, headerBtn));
+      heading.append(headerBtn);
+
+      animations.forEach((anim) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `anim-item${anim.id === state.activeId ? " active" : ""}`;
+        button.dataset.id = anim.id;
+
+        const label = document.createElement("span");
+        label.className = "anim-item-label";
+        if (anim.isCustom) {
+          const customDot = document.createElement("span");
+          customDot.className = "custom-dot";
+          customDot.title = "Guardada";
+          label.append(customDot);
+        }
+        const itemTitle = document.createElement("span");
+        itemTitle.textContent = anim.title;
+        label.append(itemTitle);
+
+        const right = document.createElement("span");
+        right.className = "anim-item-right";
+        if (state.favs.has(anim.id)) {
+          const star = document.createElement("span");
+          star.className = "star-mini";
+          star.title = "Favorita";
+          star.textContent = "★";
+          right.append(star);
+        }
+        if (anim.pro) {
+          const pro = document.createElement("span");
+          pro.className = "badge-pro";
+          pro.textContent = "Pro";
+          right.append(pro);
+        }
+
+        button.append(label, right);
+        button.addEventListener("click", () => {
+          state.activeId = anim.id;
+          setView("studio");
+          renderAll();
+          closeMobileSidebar();
+        });
+        itemsWrap.append(button);
+      });
+
+      groupEl.append(heading, itemsWrap);
+      return groupEl;
     });
-  });
+
+  els.list.replaceChildren(...groupElements);
 }
 
 /* Renderizar galería */

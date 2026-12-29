@@ -62,6 +62,55 @@ export function Demo() {
     "Clic de confeti|●;;Clic de círculos|○;;Clic de corazones|■;;Clic de dianas|◆;;Clic de cuadros|✦;;Clic de anillos|★;;Clic de triángulos|▲;;Clic de rombos|◉;;Clic de estrellas|✦;;Clic de puntos|✚", spawn("onclick"));
   fam("fc", "Inputs", "Efecto al enfocar el campo.", '<input placeholder="Haz clic aquí">', "& input{padding:12px;width:200px;border:2px solid #52525b;border-radius:8px;background:#18181b;color:#fff;outline:0;transition:.35s}& input:focus{~}",
     "Focus Grow|scale:1.15;;Focus Lift|translate:0 -8px;box-shadow:0 12px 20px #000;;Focus Pill|border-radius:99px;border-color:#22d3ee;;Focus Widen|width:270px;;Focus Invert|background:#fff;color:#000;;Focus Ring Offset|outline:2px solid #f472b6;outline-offset:6px;;Focus Underline|border-color:transparent transparent #4ade80;border-radius:0;;Focus Tilt|rotate:-3deg;;Focus Neon|box-shadow:0 0 20px #a855f7;border-color:#a855f7;;Focus Tracking|letter-spacing:4px;border-color:#facc15");
-  fam("px", "Pixel Art", "Icono retro pixelado que se anima a saltos.", "<span>~</span>", "& span{font-size:16px;filter:contrast(1.4);scale:5;animation:$ 1s steps(4) infinite alternate}@keyframes ${to{translate:0 -20px;rotate:12deg}}",
-    "Arcade Diamond|◇;;Retro Circle|●;;Retro Square|○;;Arcade Target|■;;Retro Cross|◆;;Retro Dot|★;;Retro Triangle|▲;;Retro Star|◉;;Retro Ring|✦;;Retro Spark|✚");
+  const pixelShadow = (map, colors) => map
+    .flatMap((row, y) => [...row].map((cell, x) => colors[cell] && `${x * 8}px ${y * 8}px 0 ${colors[cell]}`))
+    .filter(Boolean)
+    .join(",");
+  const pixelIcon = (index, title, description, map, colors, animation) => {
+    const id = `t12-px${index}`;
+    const frames = {
+      diamond: "0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(45deg)}",
+      circle: "0%,100%{transform:scale(.92)}50%{transform:scale(1.08)}",
+      square: "0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}",
+      target: "0%,100%{transform:scale(1)}50%{transform:scale(1.12)}",
+      cross: "0%,100%{transform:rotate(0)}50%{transform:rotate(45deg)}",
+      dot: "0%,100%{transform:scale(.7);opacity:.7}50%{transform:scale(1.15);opacity:1}",
+      triangle: "0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(8deg)}",
+      star: "0%,100%{transform:rotate(0) scale(.9)}50%{transform:rotate(45deg) scale(1.12)}",
+      ring: "0%,100%{transform:scale(.9)}50%{transform:scale(1.1)}",
+      spark: "0%,100%{transform:rotate(0) scale(.65);opacity:.65}50%{transform:rotate(45deg) scale(1.12);opacity:1}",
+    }[animation];
+    const css = `& .t12-pixel{display:block;width:8px;height:8px;margin:0 64px 64px 0;image-rendering:pixelated;filter:drop-shadow(0 5px 0 rgba(0,0,0,.42));will-change:transform,opacity;box-shadow:${pixelShadow(map, colors)};animation:${id} 1.2s steps(4) infinite alternate}@keyframes ${id}{${frames}}`;
+    add(`px${index}`, title, "Pixel Art", description, '<i class="t12-pixel"></i>', css);
+  };
+  pixelIcon(0, "Arcade Diamond", "Diamante de arcade con facetas, brillo y flotación por cuadros.",
+    ["...o...", "..ohc..", ".oohcdo", "ohhccdo", ".ocddo.", "..odo..", "...o..."],
+    { o: "#172554", h: "#e0f2fe", c: "#38bdf8", d: "#0369a1" }, "diamond");
+  pixelIcon(1, "Retro Circle", "Esfera retro con contorno oscuro, volumen y pulso suave.",
+    ["..ooo..", ".ohhco.", "ohccdo.", "occcdo.", "ocdddo.", ".odddo.", "..ooo.."],
+    { o: "#12372a", h: "#bbf7d0", c: "#22c55e", d: "#15803d" }, "circle");
+  pixelIcon(2, "Retro Square", "Bloque cuadrado con bisel iluminado y giro escalonado.",
+    ["ooooooo", "ohhccdo", "ohccddo", "occcddo", "ocddddd", "odddddd", "ooooooo"],
+    { o: "#431407", h: "#fed7aa", c: "#fb923c", d: "#c2410c" }, "square");
+  pixelIcon(3, "Arcade Target", "Diana de arcade con anillos concéntricos y pulso.",
+    ["...ooo...", "..orrro..", ".orrwwro.", "orrwwrrro", "orwrrywro", "orrwwrrro", ".orrwwro.", "..orrro..", "...ooo..."],
+    { o: "#3f1728", r: "#ef4444", w: "#fef2f2", y: "#fef08a" }, "target");
+  pixelIcon(4, "Retro Cross", "Cruz pixelada con volumen y rotación por pasos.",
+    ["...ooo...", "...ohh...", "...ocd...", "ooocdooo", "ohhccddo", "...ocd...", "...ocd...", "...ohh...", "...ooo..."],
+    { o: "#312e81", h: "#e0e7ff", c: "#818cf8", d: "#4f46e5" }, "cross");
+  pixelIcon(5, "Retro Dot", "Punto arcade brillante que late con una sombra de contacto.",
+    ["..ooo..", ".ohhco.", "ohccdo.", "occcdo.", "ohccdo.", ".odddo.", "..ooo.."],
+    { o: "#4a044e", h: "#f5d0fe", c: "#d946ef", d: "#86198f" }, "dot");
+  pixelIcon(6, "Retro Triangle", "Triángulo pixelado con borde oscuro y rebote corto.",
+    ["...o...", "..ohd..", "..ohd..", ".ohhcd.", ".occcd.", "occcddo", "ooooooo"],
+    { o: "#422006", h: "#fef3c7", c: "#fbbf24", d: "#b45309" }, "triangle");
+  pixelIcon(7, "Retro Star", "Estrella pixelada con destello y giro rítmico.",
+    ["...o...", "...h...", "o..c..o", ".occcdo.", "..ccdo..", ".odddo.", "o..o..o"],
+    { o: "#422006", h: "#fef9c3", c: "#fde047", d: "#ca8a04" }, "star");
+  pixelIcon(8, "Retro Ring", "Anillo pixelado con luz lateral y respiración.",
+    ["..ooooo..", ".ohhhhdo.", "ohh...hdo", "oh.....do", "oh.....do", "oh.....do", ".oddddoo.", "..ooooo.."],
+    { o: "#164e63", h: "#a5f3fc", d: "#0891b2" }, "ring");
+  pixelIcon(9, "Retro Spark", "Destello de cuatro puntas con brillo escalonado.",
+    ["....o....", "....h....", "..oocoo..", "oohccdoo", "..ocdoo..", "....d....", "....o...."],
+    { o: "#713f12", h: "#fef3c7", c: "#facc15", d: "#d97706" }, "spark");
 })();

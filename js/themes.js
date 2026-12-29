@@ -23,6 +23,7 @@ const THEMES = {
   divertidas: { name: "Divertidas y Easter eggs", byCategory: ["Divertidas", "Easter Eggs"] },
   pixel: { name: "Pixel art", byCategory: ["Pixel Art"] },
   cyberpunk: { name: "Cyberpunk", byCategory: ["Cyberpunk"] },
+  uiux: { name: "UX / UI Pack", byCategory: ["Ventanas UX", "Transiciones", "Bloques UI"] },
 };
 for (const t of Object.values(THEMES)) t.set = new Set((t.ids || "").split(" ").filter(Boolean));
 
