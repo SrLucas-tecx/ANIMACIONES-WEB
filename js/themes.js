@@ -22,11 +22,16 @@ const THEMES = {
   mouse: { name: "Mouse", byCategory: ["Mouse"] },
   divertidas: { name: "Divertidas y Easter eggs", byCategory: ["Divertidas", "Easter Eggs"] },
   pixel: { name: "Pixel art", byCategory: ["Pixel Art"] },
+  cyberpunk: { name: "Cyberpunk", byCategory: ["Cyberpunk"] },
 };
 for (const t of Object.values(THEMES)) t.set = new Set((t.ids || "").split(" ").filter(Boolean));
 
-const inTheme = (a, t) =>
-  t.set.has(a.id) || Boolean(t.byCategory?.includes(a.category)) || Boolean(t.match?.test(a.title));
+const inTheme = (a, t, themeId) =>
+  a.theme === themeId ||
+  Boolean(Array.isArray(a.themes) && a.themes.includes(themeId)) ||
+  t.set.has(a.id) ||
+  Boolean(t.byCategory?.includes(a.category)) ||
+  Boolean(t.match?.test(a.title));
 
 (() => {
   const requested = new URLSearchParams(location.search).get("tema");
@@ -34,12 +39,12 @@ const inTheme = (a, t) =>
 
   const baseFilter = getFilteredAnimations;
   getFilteredAnimations = () =>
-    baseFilter().filter((a) => state.theme === "all" || inTheme(a, THEMES[state.theme]));
+    baseFilter().filter((a) => state.theme === "all" || inTheme(a, THEMES[state.theme], state.theme));
 
   const select = document.querySelector("#themeSelect");
   const all = getAllAnimations();
   for (const [key, t] of Object.entries(THEMES)) {
-    select.add(new Option(`${t.name} (${all.filter((a) => inTheme(a, t)).length})`, key));
+    select.add(new Option(`${t.name} (${all.filter((a) => inTheme(a, t, key)).length})`, key));
   }
   select.value = state.theme;
   select.addEventListener("change", () => {

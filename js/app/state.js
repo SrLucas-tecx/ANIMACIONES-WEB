@@ -28,6 +28,24 @@ const state = {
   codeEditing: false,
 };
 
+const UI_CATEGORIES = new Set([
+  "Botones",
+  "Inputs",
+  "Navegación",
+  "Layout",
+  "Feedback",
+  "Formularios",
+  "Modales",
+  "Tablas",
+  "Componentes",
+]);
+
+function getItemSection(item) {
+  if (item.section === "ui" || item.section === "anim") return item.section;
+  if (item.kind === "ui" || item.kind === "anim") return item.kind;
+  return item.category?.startsWith("UI ·") || UI_CATEGORIES.has(item.category) ? "ui" : "anim";
+}
+
 function loadJson(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -50,10 +68,7 @@ function getAllAnimations() {
 }
 
 function belongsToSection(anim, section = state.section) {
-  const isUiComponent = (anim.category || "").startsWith("UI ·");
-  if (section === "ui") return isUiComponent;
-  if (section === "anim") return !isUiComponent;
-  return true;
+  return section === "all" || getItemSection(anim) === section;
 }
 
 function getFilteredAnimations() {

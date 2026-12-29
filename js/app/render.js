@@ -1,12 +1,39 @@
 /* Renderizado del catálogo, el escenario y las vistas. */
 
+const GROUP_COLORS = {
+  "Texto": "#f472b6",
+  "Botones": "#3b82f6",
+  "Loaders": "#22d3ee",
+  "Pro FX": "#a855f7",
+  "Feedback": "#22c55e",
+  "Navegación": "#f59e0b",
+  "Layout": "#6366f1",
+  "Inputs": "#14b8a6",
+  "Iconos": "#fb7185",
+  "Fondos": "#c084fc",
+  "Divertidas": "#f97316",
+  "Easter Eggs": "#e879f9",
+  "Mouse": "#10b981",
+  "Pixel Art": "#eab308",
+  "Tablas": "#06b6d4",
+  "Recuadros": "#f97316",
+  "Formularios": "#14b8a6",
+  "Ventanas": "#e879f9",
+  "UI · Tablas": "#06b6d4",
+  "UI · Recuadros": "#f97316",
+  "UI · Formularios": "#14b8a6",
+  "UI · Navegación": "#f59e0b",
+  "UI · Ventanas": "#e879f9",
+  "Cyberpunk": "#fcee0a",
+};
+
 /* Poblar categorías dinámicamente */
 function populateCategories() {
   const cats = Array.from(new Set(
     getAllAnimations().filter((a) => belongsToSection(a)).map((a) => a.category)
   )).sort();
   const current = state.category;
-  els.categorySelect.innerHTML = '<option value="all">Todas las categorías</option>' +
+  els.categorySelect.innerHTML = '<option value="all">Categorías</option>' +
     cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
   els.categorySelect.value = cats.includes(current) ? current : "all";
 }
@@ -39,10 +66,15 @@ function renderSidebar() {
 
   els.list.innerHTML = Array.from(grouped.entries())
     .sort(([a], [b]) => a.localeCompare(b, "es"))
-    .map(([category, animations]) => `
-      <section class="animation-group">
+    .map(([category, animations]) => {
+      const color = Object.hasOwn(GROUP_COLORS, category) ? GROUP_COLORS[category] : "#3b82f6";
+      return `
+      <section class="animation-group" data-group="${escapeHtml(category)}" style="--group-color:${color}">
         <h2 class="animation-group-title">
-          <span>${escapeHtml(category)}</span>
+          <span class="group-title-left">
+            <span class="group-dot" aria-hidden="true"></span>
+            <span>${escapeHtml(category)}</span>
+          </span>
           <span class="animation-group-count">${animations.length}</span>
         </h2>
         ${animations.map((a) => {
@@ -57,7 +89,8 @@ function renderSidebar() {
             </button>`;
         }).join("")}
       </section>
-    `).join("");
+      `;
+    }).join("");
 
   els.list.querySelectorAll(".anim-item").forEach((btn) => {
     btn.addEventListener("click", () => {

@@ -27,6 +27,8 @@
   <link rel="stylesheet" href="css/animations/tanda-10.css" />
   <link rel="stylesheet" href="css/animations/tanda-11.css" />
   <link rel="stylesheet" href="css/animations/tanda-12.css" />
+  <link rel="stylesheet" href="css/animations/tanda-13.css" />
+  <link rel="stylesheet" href="css/animations/tanda-14.css" />
 </head>
 <body>
   <div class="app-shell">
@@ -66,13 +68,15 @@
           <button class="pill" data-filter="custom">Mías</button>
         </div>
 
-        <select id="themeSelect" class="category-select" aria-label="Filtrar por tema">
-          <option value="all">Todos los temas</option>
-        </select>
+        <div class="sidebar-selects">
+          <select id="themeSelect" class="category-select" aria-label="Filtrar por tema">
+            <option value="all">Todos los temas</option>
+          </select>
 
-        <select id="categorySelect" class="category-select" aria-label="Filtrar por categoría">
-          <option value="all">Todas las categorías</option>
-        </select>
+          <select id="categorySelect" class="category-select" aria-label="Filtrar por categoría">
+            <option value="all">Categorías</option>
+          </select>
+        </div>
       </div>
 
       <nav id="animationList" class="animation-list" aria-label="Catálogo de animaciones"></nav>
@@ -218,6 +222,7 @@
               <option value="Loaders">Loaders</option>
               <option value="Iconos">Iconos</option>
               <option value="Pro FX">Pro FX</option>
+              <option value="Cyberpunk">Cyberpunk</option>
             </select>
           </label>
         </div>
@@ -302,6 +307,8 @@
   <script src="js/animations/tanda-10.js"></script>
   <script src="js/animations/tanda-11.js"></script>
   <script src="js/animations/tanda-12.js"></script>
+  <script src="js/animations/tanda-13.js"></script>
+  <script src="js/animations/tanda-14.js"></script>
   <script src="js/app/state.js"></script>
   <script src="js/app/render.js"></script>
   <script src="js/app/modal.js"></script>
