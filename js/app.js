@@ -144,12 +144,19 @@ els.restoreCodeBtn.addEventListener("click", () => {
 els.copyCodeBtn.addEventListener("click", async () => {
   const anim = getAllAnimations().find((a) => a.id === state.activeId);
   if (!anim) return;
+  const uiverseCode = anim.isUiverse ? getLoadedUiverseCode(anim) : null;
+  if (anim.isUiverse && !uiverseCode) {
+    showToast("Espera a que termine de cargar el código original.");
+    return;
+  }
   try {
     const code = formatCode(
-      state.codeDrafts.get(anim.id)?.[state.codeLang]
-        ?? state.codeEdits.get(anim.id)?.[state.codeLang]
-        ?? anim[state.codeLang]
-        ?? "",
+      anim.isUiverse
+        ? uiverseCode[state.codeLang] || ""
+        : state.codeDrafts.get(anim.id)?.[state.codeLang]
+          ?? state.codeEdits.get(anim.id)?.[state.codeLang]
+          ?? anim[state.codeLang]
+          ?? "",
       state.codeLang
     );
     await navigator.clipboard.writeText(code);

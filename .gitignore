@@ -1,2 +1,4 @@
 *.txt
+/galaxy/
 !/CAMBIOS_PARA_COMMIT.txt
+

@@ -28,6 +28,23 @@ const GROUP_COLORS = {
   "Ventanas UX": "#818cf8",
   "Transiciones": "#22d3ee",
   "Bloques UI": "#34d399",
+  "Cards": "#f472b6",
+  "Checkboxes": "#34d399",
+  "Forms": "#14b8a6",
+  "Notifications": "#f97316",
+  "Patterns": "#c084fc",
+  "Radio-buttons": "#3b82f6",
+  "Toggle-switches": "#22d3ee",
+  "Tooltips": "#f59e0b",
+  "Cards": "#f472b6",
+  "Checkboxes": "#34d399",
+  "Forms": "#14b8a6",
+  "Notifications": "#f97316",
+  "Patterns": "#c084fc",
+  "Radio-buttons": "#3b82f6",
+  "Toggle-switches": "#22d3ee",
+  "Tooltips": "#f59e0b",
+  "loaders": "#22d3ee",
 };
 
 const EXPANDED_KEY = "mv_expanded_groups";
@@ -165,6 +182,13 @@ function renderSidebar() {
           pro.textContent = "Pro";
           right.append(pro);
         }
+        if (anim.isUiverse) {
+          const sourceBadge = document.createElement("span");
+          sourceBadge.className = "badge-uiverse-mini";
+          sourceBadge.textContent = "U";
+          sourceBadge.title = `Diseño comunitario de Uiverse.io por ${anim.creator}`;
+          right.append(sourceBadge);
+        }
 
         button.append(label, right);
         button.addEventListener("click", () => {
@@ -199,7 +223,7 @@ function renderGallery() {
       <p class="gallery-card-desc">${escapeHtml(a.description || "Animación interactiva lista para copiar.")}</p>
       <div class="gallery-card-foot">
         <span>${escapeHtml(a.category)}</span>
-        <span>${a.isCustom ? "Guardada · " : ""}${escapeHtml(a.tech)}</span>
+        <span>${a.isUiverse ? `Uiverse.io · ${escapeHtml(a.creator)}` : `${a.isCustom ? "Guardada · " : ""}${escapeHtml(a.tech)}`}</span>
       </div>
     </article>
   `).join("");
@@ -236,6 +260,7 @@ function buildSandboxDoc(htmlCode, cssCode, themeOverride = null) {
     padding: 18px;
   }
   ${cssCode || ""}
+  ${themeOverride?.lockBackground ? "html, body { background: var(--mv-preview-bg) !important; }" : ""}
 </style>
 </head>
 <body>${htmlCode || '<span style="color:#71717a;font-size:13px;">Añade código HTML y CSS para ver la vista previa</span>'}</body>
@@ -256,6 +281,15 @@ function renderStage() {
   els.stageProBadge.hidden = !anim.pro;
   els.stageCategoryBadge.textContent = anim.category;
   els.stageTechBadge.textContent = anim.tech;
+  els.stageUiverseBadge.hidden = !anim.isUiverse;
+  els.previewBgInput.disabled = Boolean(anim.isUiverse);
+  els.resetThemeBtn.disabled = Boolean(anim.isUiverse);
+  if (anim.isUiverse) {
+    els.stageUiverseBadge.textContent = `Uiverse.io · por ${anim.creator}`;
+    els.stageUiverseBadge.href = anim.sourceUrl;
+    els.stageUiverseBadge.title = "Ver el componente original en Uiverse Galaxy";
+    state.codeEditing = false;
+  }
   els.stageCustomBadge.hidden = !anim.isCustom;
   els.customActionsBar.hidden = !anim.isCustom;
   els.stageDescription.textContent = anim.description || "Interactúa con el componente en el escenario.";
@@ -274,6 +308,17 @@ function renderStage() {
     frame.setAttribute("title", anim.title);
     frame.srcdoc = buildSandboxDoc(anim.html, anim.css);
     els.previewStage.appendChild(frame);
+  } else if (anim.isUiverse) {
+    els.previewStage.innerHTML = "";
+    const frame = document.createElement("iframe");
+    frame.className = "uiverse-iframe-stage";
+    frame.setAttribute("sandbox", "");
+    frame.setAttribute("title", `Vista previa de ${anim.title} por ${anim.creator}`);
+    frame.srcdoc = buildSandboxDoc("", "", {
+      background: DEFAULT_THEME.background,
+      lockBackground: true,
+    });
+    els.previewStage.appendChild(frame);
   } else {
     els.previewStage.innerHTML = anim.preview;
     const hook = HOOKS[anim.hook] || HOOKS.none;
@@ -285,19 +330,71 @@ function renderStage() {
 }
 
 function renderCodePanel(anim) {
+  const isUiverse = Boolean(anim.isUiverse);
+  const cssTab = document.querySelector('.code-tab[data-lang="css"]');
+  const reactTab = document.querySelector('.code-tab[data-lang="react"]');
+  cssTab.disabled = false;
+  reactTab.hidden = isUiverse;
+  if (isUiverse && state.codeLang === "react") {
+    state.codeLang = "html";
+    document.querySelectorAll(".code-tab").forEach((tab) => {
+      tab.classList.toggle("active", tab.dataset.lang === state.codeLang);
+    });
+  }
+  els.editCodeBtn.hidden = isUiverse;
+  els.saveCodeBtn.hidden = isUiverse;
+  els.restoreCodeBtn.hidden = isUiverse;
+  els.runCodeBtn.hidden = isUiverse || state.codeLang !== "css";
+
+  const uiverseCode = isUiverse ? getLoadedUiverseCode(anim) : null;
+  if (isUiverse && !uiverseCode) {
+    els.codeDisplay.hidden = false;
+    els.codeEditorShell.hidden = true;
+    els.codeDisplay.textContent = "Cargando código original...";
+    els.codeLineCount.textContent = "…";
+    loadUiverseCode(anim).then((code) => {
+      if (state.activeId !== anim.id) return;
+      const frame = els.previewStage.querySelector(".uiverse-iframe-stage");
+      if (frame) {
+        frame.srcdoc = buildSandboxDoc(code.html, code.css, {
+          background: DEFAULT_THEME.background,
+          lockBackground: true,
+        });
+      }
+      renderCodePanel(anim);
+    }).catch(() => {
+      if (state.activeId !== anim.id) return;
+      els.codeDisplay.textContent = "No se pudo cargar el código original. Usa el enlace de Uiverse.io para consultar la fuente.";
+      els.codeLineCount.textContent = "Error";
+    });
+    return;
+  }
+  if (isUiverse && !uiverseCode.css.trim()) {
+    cssTab.disabled = true;
+    if (state.codeLang === "css") {
+      state.codeLang = "html";
+      document.querySelectorAll(".code-tab").forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.lang === state.codeLang);
+      });
+      renderCodePanel(anim);
+      return;
+    }
+  }
+
   const savedCode = state.codeEdits.get(anim.id)?.[state.codeLang];
   const draftCode = state.codeDrafts.get(anim.id)?.[state.codeLang];
-  const sourceCode = draftCode ?? savedCode ?? anim[state.codeLang] ?? "";
+  const sourceCode = isUiverse
+    ? uiverseCode[state.codeLang] || ""
+    : draftCode ?? savedCode ?? anim[state.codeLang] ?? "";
   const code = formatCode(sourceCode, state.codeLang);
   const lines = code ? code.split("\n").length : 0;
-  const isEditing = state.codeEditing;
+  const isEditing = !isUiverse && state.codeEditing;
   els.codeLineCount.textContent = `${lines} línea${lines === 1 ? "" : "s"}`;
   els.codeDisplay.hidden = isEditing;
   els.codeEditorShell.hidden = !isEditing;
   els.editCodeBtn.textContent = isEditing ? "Cancelar" : "Editar";
   els.saveCodeBtn.hidden = !isEditing;
   els.restoreCodeBtn.hidden = !isEditing;
-  els.runCodeBtn.hidden = state.codeLang !== "css";
   els.codeEditorShell.dataset.language = state.codeLang;
   els.codeEditor.dataset.language = state.codeLang;
   els.codeEditorHighlight.dataset.language = state.codeLang;

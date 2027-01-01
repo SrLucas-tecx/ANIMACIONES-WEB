@@ -65,7 +65,11 @@ function saveJson(key, val) {
 }
 
 function getAllAnimations() {
-  return [...state.custom.map((c) => ({ ...c, isCustom: true })), ...BUILTIN_ANIMATIONS];
+  return [
+    ...state.custom.map((c) => ({ ...c, isCustom: true })),
+    ...BUILTIN_ANIMATIONS,
+    ...UIVERSE_COMPONENTS,
+  ];
 }
 
 function belongsToSection(anim, section = state.section) {
@@ -84,7 +88,7 @@ function getFilteredAnimations() {
     if (state.filter === "custom" && !a.isCustom) return false;
     if (state.category !== "all" && a.category !== state.category) return false;
     if (q) {
-      const hay = `${a.title} ${a.category} ${a.description || ""} ${a.howTo || ""} ${a.tech}`.toLowerCase();
+      const hay = `${a.title} ${a.category} ${a.description || ""} ${a.howTo || ""} ${a.tech} ${a.creator || ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -292,6 +296,7 @@ const els = {
   stageProBadge: $("#stageProBadge"),
   stageCategoryBadge: $("#stageCategoryBadge"),
   stageTechBadge: $("#stageTechBadge"),
+  stageUiverseBadge: $("#stageUiverseBadge"),
   stageCustomBadge: $("#stageCustomBadge"),
   stageDescription: $("#stageDescription"),
   stageHowTo: $("#stageHowTo"),

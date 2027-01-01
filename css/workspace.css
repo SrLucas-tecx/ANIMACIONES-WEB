@@ -365,6 +365,14 @@
   background: #0d0d0f;
 }
 
+.uiverse-iframe-stage {
+  width: 100%;
+  height: 310px;
+  border: none;
+  border-radius: 10px;
+  background: #0b0b0d;
+}
+
 /* How-to explanation card */
 .howto-card {
   background: var(--bg-elevated);
