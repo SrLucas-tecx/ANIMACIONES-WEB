@@ -314,7 +314,8 @@ function renderStage() {
     frame.className = "uiverse-iframe-stage";
     frame.setAttribute("sandbox", "");
     frame.setAttribute("title", `Vista previa de ${anim.title} por ${anim.creator}`);
-    frame.srcdoc = buildSandboxDoc("", "", {
+    const code = getLoadedUiverseCode(anim);
+    frame.srcdoc = buildSandboxDoc(code?.html || '<span style="color:#a1a1aa;font-size:13px;">Cargando componente de Uiverse...</span>', code?.css || "", {
       background: DEFAULT_THEME.background,
       lockBackground: true,
     });
@@ -366,6 +367,14 @@ function renderCodePanel(anim) {
       if (state.activeId !== anim.id) return;
       els.codeDisplay.textContent = "No se pudo cargar el código original. Usa el enlace de Uiverse.io para consultar la fuente.";
       els.codeLineCount.textContent = "Error";
+      const frame = els.previewStage.querySelector(".uiverse-iframe-stage");
+      if (frame) {
+        frame.srcdoc = buildSandboxDoc(
+          '<span style="color:#fca5a5;font-size:13px;">No se pudo cargar el componente.</span>',
+          "",
+          { background: DEFAULT_THEME.background, lockBackground: true }
+        );
+      }
     });
     return;
   }
