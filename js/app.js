@@ -27,6 +27,7 @@ function selectAnimation(id) {
 const webTypeSelect = document.getElementById("webTypeSelect");
 webTypeSelect.addEventListener("change", () => {
   state.webType = webTypeSelect.value;
+  resetGroupPages();
   const visibleItems = getFilteredAnimations();
   if (visibleItems.length && !visibleItems.some((item) => item.id === state.activeId)) {
     state.activeId = visibleItems[0].id;
@@ -36,12 +37,14 @@ webTypeSelect.addEventListener("change", () => {
 
 els.searchInput.addEventListener("input", (e) => {
   state.search = e.target.value;
+  resetGroupPages();
   renderSidebar();
   if (state.view === "gallery") renderGallery();
 });
 
 els.categorySelect.addEventListener("change", (e) => {
   state.category = e.target.value;
+  resetGroupPages();
   renderSidebar();
   if (state.view === "gallery") renderGallery();
 });
@@ -51,6 +54,7 @@ document.querySelectorAll(".pill").forEach((pill) => {
     document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
     pill.classList.add("active");
     state.filter = pill.dataset.filter;
+    resetGroupPages();
     renderSidebar();
     if (state.view === "gallery") renderGallery();
   });
@@ -61,6 +65,7 @@ sectionTabs.forEach((tab, index) => {
   tab.addEventListener("click", () => {
     if (state.section !== tab.dataset.section) state.category = "all";
     state.section = tab.dataset.section;
+    resetGroupPages();
 
     sectionTabs.forEach((sectionTab) => {
       const isActive = sectionTab === tab;

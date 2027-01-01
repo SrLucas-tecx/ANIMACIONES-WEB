@@ -73,7 +73,10 @@ function getAllAnimations() {
 }
 
 function belongsToSection(anim, section = state.section) {
-  return section === "all" || getItemSection(anim) === section;
+  if (section === "all") return true;
+  if (section === "galaxy") return Boolean(anim.isUiverse);
+  if (section === "ui" && anim.isUiverse) return false;
+  return getItemSection(anim) === section;
 }
 
 function getFilteredAnimations() {

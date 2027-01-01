@@ -48,12 +48,18 @@ const GROUP_COLORS = {
 };
 
 const EXPANDED_KEY = "mv_expanded_groups";
+const GROUP_PAGE_SIZE = 20;
 const storedExpandedGroups = loadJson(EXPANDED_KEY, null);
 const expandedGroups = new Set(
   Array.isArray(storedExpandedGroups)
     ? storedExpandedGroups.filter((groupName) => typeof groupName === "string")
     : []
 );
+const groupPages = new Map();
+
+function resetGroupPages() {
+  groupPages.clear();
+}
 
 function toggleGroup(groupName, groupEl, headerBtn) {
   const isCollapsed = groupEl.classList.toggle("is-collapsed");
@@ -86,7 +92,9 @@ function renderSidebar() {
       ? "Catálogo de componentes UI/UX"
       : state.section === "anim"
         ? "Catálogo de animaciones"
-        : "Catálogo de animaciones y componentes UI/UX"
+        : state.section === "galaxy"
+          ? "Componentes de Uiverse Galaxy"
+          : "Catálogo de animaciones y componentes UI/UX"
   );
 
   const filtered = getFilteredAnimations();
@@ -149,7 +157,11 @@ function renderSidebar() {
       headerBtn.addEventListener("click", () => toggleGroup(groupName, groupEl, headerBtn));
       heading.append(headerBtn);
 
-      animations.forEach((anim) => {
+      const pageCount = Math.ceil(animations.length / GROUP_PAGE_SIZE);
+      const pageIndex = Math.min(groupPages.get(groupName) || 0, pageCount - 1);
+      groupPages.set(groupName, pageIndex);
+      const pageStart = pageIndex * GROUP_PAGE_SIZE;
+      animations.slice(pageStart, pageStart + GROUP_PAGE_SIZE).forEach((anim) => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = `anim-item${anim.id === state.activeId ? " active" : ""}`;
@@ -199,6 +211,41 @@ function renderSidebar() {
         });
         itemsWrap.append(button);
       });
+
+      if (pageCount > 1) {
+        const pagination = document.createElement("div");
+        pagination.className = "group-pagination";
+        pagination.setAttribute("aria-label", `Paginación de ${groupName}`);
+
+        const previousButton = document.createElement("button");
+        previousButton.type = "button";
+        previousButton.className = "group-page-btn";
+        previousButton.textContent = "‹";
+        previousButton.setAttribute("aria-label", `Página anterior de ${groupName}`);
+        previousButton.disabled = pageIndex === 0;
+        previousButton.addEventListener("click", () => {
+          groupPages.set(groupName, pageIndex - 1);
+          renderSidebar();
+        });
+
+        const pageLabel = document.createElement("span");
+        pageLabel.className = "group-page-label";
+        pageLabel.textContent = `${pageIndex + 1} / ${pageCount}`;
+
+        const nextButton = document.createElement("button");
+        nextButton.type = "button";
+        nextButton.className = "group-page-btn";
+        nextButton.textContent = "›";
+        nextButton.setAttribute("aria-label", `Página siguiente de ${groupName}`);
+        nextButton.disabled = pageIndex === pageCount - 1;
+        nextButton.addEventListener("click", () => {
+          groupPages.set(groupName, pageIndex + 1);
+          renderSidebar();
+        });
+
+        pagination.append(previousButton, pageLabel, nextButton);
+        itemsWrap.append(pagination);
+      }
 
       groupEl.append(heading, itemsWrap);
       return groupEl;

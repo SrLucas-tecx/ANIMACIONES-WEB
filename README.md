@@ -22,9 +22,10 @@ MotionVault es una aplicación estática: abre `index.html` en el navegador (ini
 - `js/uiverse-code/`: código HTML/CSS original, dividido en paquetes por categoría.
 - `js/app.js`: eventos de la interfaz y arranque.
 
-La sección **UI / UX** integra 2.571 componentes comunitarios de Uiverse Galaxy
-en la misma lista, estudio, galería e inspector que las demás animaciones.
-Cada elemento incluye una vista previa aislada, código HTML/CSS y un enlace de
-atribución a Uiverse.io y a su autor.
+La pestaña **Galaxy** separa los 2.571 componentes comunitarios de Uiverse
+Galaxy de las secciones **UI / UX** y **Animaciones**. Siguen disponibles en
+**Todo**, la galería y el inspector, con vista previa aislada y atribución a
+Uiverse.io y a su autor. Los grupos con más de 20 elementos se dividen en
+páginas para mantener manejable la lista lateral.
 
 Los scripts se cargan en orden desde `app.html`; conserva ese orden al agregar archivos.

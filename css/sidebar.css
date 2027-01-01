@@ -72,10 +72,10 @@
   border-bottom: 1px solid var(--border);
 }
 
-/* Switch principal: Animaciones vs UI/UX */
+/* Secciones principales del catálogo */
 .section-switch {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 3px;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
@@ -87,7 +87,7 @@
   background: transparent;
   border: none;
   color: var(--text-muted);
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 600;
   padding: 6px 4px;
   border-radius: 6px;
@@ -334,6 +334,46 @@
   flex-direction: column;
   gap: 2px;
   padding-top: 2px;
+}
+
+.group-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 5px 0 2px;
+}
+
+.group-page-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 23px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.group-page-btn:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+.group-page-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.group-page-label {
+  min-width: 35px;
+  color: var(--text-dim);
+  font-size: 10px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .animation-group.is-collapsed .animation-group-items {
